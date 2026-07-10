@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>ŻELAZNA TRÓJKA — Dziennik treningowy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --iron-900:#0e0f12;
+  --iron-800:#17181d;
+  --iron-700:#1f2128;
+  --iron-600:#2a2d36;
+  --iron-500:#3a3e4a;
+  --chalk:#eceae2;
+  --chalk-dim:#a7a49b;
+  --red:#ff4b3e;
+  --red-dim:#7a2b26;
+  --brass:#c9a15a;
+  --green:#5fb98c;
+  --radius:10px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(circle at 15% 0%, #1b1d24 0%, var(--iron-900) 45%),
+    var(--iron-900);
+  color:var(--chalk);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  padding-bottom:60px;
+  -webkit-font-smoothing:antialiased;
+}
+
+header{
+  padding:28px 20px 18px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--iron-600);
+}
+header::before{
+  content:"";
+  position:absolute;
+  right:-40px; top:-60px;
+  width:220px; height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,75,62,0.16), transparent 70%);
+}
+.plate-mark{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:4px;
+}
+.plate-title{display:flex;align-items:center;gap:12px;}
+.plate-mark .disc{
+  width:34px;height:34px;border-radius:50%;
+  border:5px solid var(--red);
+  background:var(--iron-900);
+  flex-shrink:0;
+  position:relative;
+}
+.plate-mark .disc::after{
+  content:"";
+  position:absolute; inset:9px;
+  border-radius:50%;
+  background:var(--iron-800);
+}
+h1{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(26px,7vw,38px);
+  letter-spacing:0.5px;
+  margin:0;
+  line-height:0.95;
+  text-transform:uppercase;
+}
+h1 span{color:var(--red);}
+.subtitle{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:500;
+  color:var(--chalk-dim);
+  font-size:15px;
+  letter-spacing:0.4px;
+  margin-top:6px;
+}
+.sync-status{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;
+  letter-spacing:0.5px;
+  text-transform:uppercase;
+  padding:5px 10px;
+  border-radius:20px;
+  border:1px solid var(--iron-600);
+  color:var(--chalk-dim);
+  white-space:nowrap;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:var(--chalk-dim);}
+.sync-status.online .sync-dot{background:var(--green); box-shadow:0 0 6px var(--green);}
+.sync-status.online{color:var(--green); border-color:rgba(95,185,140,0.3);}
+.sync-status.error .sync-dot{background:var(--red);}
+.sync-status.error{color:var(--red);border-color:rgba(255,75,62,0.3);}
+
+.user-bar{display:flex;gap:8px;padding:16px 20px 0;flex-wrap:wrap;}
+.user-btn{
+  flex:1;min-width:96px;
+  background:var(--iron-800);
+  border:1px solid var(--iron-600);
+  color:var(--chalk-dim);
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:16px;letter-spacing:1px;text-transform:uppercase;
+  padding:12px 8px;border-radius:var(--radius);cursor:pointer;transition:all .15s ease;
+}
+.user-btn:active{transform:scale(0.97);}
+.user-btn.active{
+  background:linear-gradient(135deg,var(--red),#c9372a);
+  border-color:var(--red);color:#fff;
+  box-shadow:0 4px 14px rgba(255,75,62,0.28);
+}
+
+.day-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 20px;}
+.day-btn{
+  background:var(--iron-800);border:1px solid var(--iron-600);color:var(--chalk-dim);
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:0.5px;
+  padding:10px 4px;border-radius:8px;cursor:pointer;text-transform:uppercase;transition:all .15s ease;
+}
+.day-btn.active{background:var(--iron-600);border-color:var(--brass);color:var(--brass);}
+
+.progress-wrap{padding:0 20px 6px;}
+.progress-label{
+  display:flex;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;color:var(--chalk-dim);margin-bottom:6px;letter-spacing:0.4px;text-transform:uppercase;
+}
+.progress-track{height:8px;background:var(--iron-800);border-radius:6px;overflow:hidden;border:1px solid var(--iron-600);}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--brass));width:0%;transition:width .3s ease;}
+
+.day-meta{padding:18px 20px 4px;}
+.day-meta .day-title{font-family:'Archivo Black',sans-serif;font-size:22px;text-transform:uppercase;}
+.day-meta .day-priority{font-family:'Barlow Condensed',sans-serif;color:var(--brass);font-size:15px;margin-top:2px;letter-spacing:0.3px;}
+
+.exercise-list{padding:10px 20px 20px;display:flex;flex-direction:column;gap:14px;}
+.ex-card{
+  background:var(--iron-800);border:1px solid var(--iron-600);border-radius:var(--radius);
+  padding:16px;position:relative;overflow:hidden;
+}
+.ex-card.dropset::before{
+  content:"DROP-SET";position:absolute;top:0;right:0;background:var(--red-dim);color:#ffcfc9;
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;
+  padding:3px 10px;border-bottom-left-radius:8px;
+}
+.ex-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;}
+.ex-num{font-family:'Archivo Black',sans-serif;font-size:20px;color:var(--iron-500);min-width:28px;}
+.ex-title{font-weight:700;font-size:16px;line-height:1.25;}
+.ex-target{font-family:'Barlow Condensed',sans-serif;color:var(--brass);font-size:14px;margin-top:2px;}
+.ex-note{font-size:12.5px;color:var(--chalk-dim);margin-top:4px;line-height:1.4;}
+
+.target-box{
+  margin-top:10px;background:var(--iron-900);border:1px solid var(--iron-600);border-radius:8px;
+  padding:9px 12px;display:flex;align-items:center;gap:8px;
+}
+.target-box .tag{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.6px;
+  color:var(--red);font-weight:700;flex-shrink:0;
+}
+.target-box .val{font-family:'Barlow Condensed',sans-serif;font-size:15.5px;color:var(--chalk);}
+.target-box .val b{color:var(--brass);}
+
+.sets-table{width:100%;border-collapse:collapse;margin-top:12px;}
+.sets-table th{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;text-transform:uppercase;color:var(--chalk-dim);
+  letter-spacing:0.5px;text-align:center;padding-bottom:6px;font-weight:600;
+}
+.sets-table th:first-child{text-align:left;}
+.sets-table td{padding:4px 3px;vertical-align:middle;}
+.set-row td:first-child{font-family:'Barlow Condensed',sans-serif;color:var(--chalk-dim);font-size:14px;}
+
+.weight-stepper{display:flex;align-items:center;gap:3px;}
+.step-btn{
+  width:26px;height:32px;flex-shrink:0;
+  background:var(--iron-700);border:1px solid var(--iron-600);color:var(--chalk);
+  border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Inter',sans-serif;
+}
+.step-btn:active{background:var(--iron-600);}
+
+.sets-table input[type=number]{
+  width:100%;min-width:44px;background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk);
+  border-radius:6px;padding:8px 2px;text-align:center;font-size:15px;font-family:'Inter',sans-serif;-moz-appearance:textfield;
+}
+.sets-table input[type=number]::-webkit-outer-spin-button,
+.sets-table input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.sets-table input:focus{outline:none;border-color:var(--brass);}
+.check-cell{text-align:center;}
+.chk{
+  appearance:none;width:26px;height:26px;border-radius:6px;border:2px solid var(--iron-500);
+  background:var(--iron-900);cursor:pointer;position:relative;transition:all .15s ease;
+}
+.chk:checked{background:var(--green);border-color:var(--green);}
+.chk:checked::after{
+  content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#0e0f12;font-weight:700;font-size:15px;
+}
+.set-row.done td{opacity:0.55;}
+
+.set-actions{display:flex;gap:8px;margin-top:10px;}
+.set-actions button{
+  flex:1;background:var(--iron-900);border:1px dashed var(--iron-600);color:var(--chalk-dim);
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;text-transform:uppercase;
+  letter-spacing:0.4px;padding:8px;border-radius:8px;cursor:pointer;
+}
+.set-actions button:active{background:var(--iron-800);}
+
+.last-time{
+  margin-top:12px;font-family:'Barlow Condensed',sans-serif;font-size:13.5px;color:var(--chalk-dim);
+  background:var(--iron-900);border:1px dashed var(--iron-600);border-radius:8px;padding:8px 10px;
+}
+.last-time b{color:var(--chalk);}
+.pr-badge{color:var(--brass);font-weight:700;}
+
+.footer-bar{
+  position:sticky;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, transparent, var(--iron-900) 30%);display:flex;gap:10px;
+}
+.btn-main{
+  flex:1;background:linear-gradient(135deg,var(--red),#c9372a);color:#fff;border:none;padding:15px;
+  border-radius:12px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;
+  letter-spacing:0.6px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(255,75,62,0.25);
+}
+.btn-main:active{transform:scale(0.98);}
+.btn-ghost{
+  background:var(--iron-800);color:var(--chalk-dim);border:1px solid var(--iron-600);padding:15px 16px;
+  border-radius:12px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;cursor:pointer;
+}
+
+.toast{
+  position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--iron-700);
+  border:1px solid var(--green);color:var(--chalk);padding:12px 18px;border-radius:10px;
+  font-family:'Barlow Condensed',sans-serif;font-size:15px;opacity:0;pointer-events:none;
+  transition:all .25s ease;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,0.4);max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+::selection{background:var(--red);color:#fff;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="plate-mark">
+    <div class="plate-title"><div class="disc"></div><h1>Żelazna <span>Trójka</span></h1></div>
+    <div class="sync-status" id="syncStatus"><div class="sync-dot"></div><span id="syncLabel">łączenie…</span></div>
+  </div>
+  <div class="subtitle">Progresja ciężarem — Maciek · Tomek · Daniel</div>
+</header>
+
+<div class="user-bar" id="userBar"></div>
+<div class="day-bar" id="dayBar"></div>
+
+<div class="progress-wrap">
+  <div class="progress-label"><span id="progUser">—</span><span id="progPct">0%</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+</div>
+
+<div class="day-meta">
+  <div class="day-title" id="dayTitle"></div>
+  <div class="day-priority" id="dayPriority"></div>
+</div>
+
+<div class="exercise-list" id="exerciseList"></div>
+
+<div class="footer-bar">
+  <button class="btn-ghost" id="clearBtn">Wyczyść dziś</button>
+  <button class="btn-main" id="finishBtn">Zakończ trening ✓</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore, doc, setDoc, onSnapshot, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD6WgmTyqECuVXKVOYZUu4F-6Bg66QMg2s",
+  authDomain: "planner-tras.firebaseapp.com",
+  projectId: "planner-tras",
+  storageBucket: "planner-tras.firebasestorage.app",
+  messagingSenderId: "829970756963",
+  appId: "1:829970756963:web:51d69b85bcc644b2920f56"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+const COLLECTION = "zelazna_trojka";
+
+const LOCAL_KEY = 'zelazna_trojka_v2';
+const USERS = ['Maciek','Tomek','Daniel'];
+const DEFAULT_INCREMENT = 2.5;
+
+const DAYS = {
+  gA: {
+    label: 'Góra A',
+    priority: 'Szerokość pleców, klatka piersiowa, izolacje',
+    exercises: [
+      {name:'Wyciskanie sztangi na ławce poziomej', sets:4, repMin:6, repMax:8, note:'Jedyny wolny ciężar na klatkę — budujemy bazę siłową. 3 min przerwy.', inc:2.5},
+      {name:'Podciąganie na drążku (lub ściąganie drążka wyciągu)', sets:4, repMin:8, repMax:10, note:'Z ciężarem na pasie.', inc:2.5},
+      {name:'Wyciskanie hantli nad głowę siedząc (barki)', sets:3, repMin:8, repMax:10, note:'', inc:2},
+      {name:'Wiosłowanie jednorącz na wyciągu dolnym siedząc', sets:3, repMin:10, repMax:12, note:'Mocne rozciągnięcie najszerszego grzbietu.', inc:2.5},
+      {name:'Wznosy bokiem z hantlami (boczny bark)', sets:4, repMin:12, repMax:15, note:'🔥 W 4. serii potrójny drop-set – do odcinki.', dropset:true, inc:1},
+      {name:'Uginanie ramion na maszynie-modlitewniku (biceps)', sets:3, repMin:10, repMax:12, note:'🔥 W 3. serii drop-set – dopalenie do pełnego upadku.', dropset:true, inc:2},
+    ]
+  },
+  dA: {
+    label: 'Dół A',
+    priority: 'Potężny Trap Bar, czworogłowe uda, brzuch z ciężarem',
+    exercises: [
+      {name:'Martwy ciąg ze sztangą Trap Bar (Hex Bar)', sets:4, repMin:6, repMax:8, note:'Wchodzisz do środka, plecy proste, brzuch twardy. Genialny bój pod całą sylwetkę.', inc:2.5},
+      {name:'Suwnica', sets:3, repMin:10, repMax:12, note:'Zabójca czwórek i pośladków (na nogę).', inc:2.5},
+      {name:'Uginanie nóg leżąc na maszynie (leg curl)', sets:4, repMin:10, repMax:12, note:'Kontroluj fazę opuszczania przez 3 sekundy.', inc:2.5},
+      {name:'Wspięcia na palce stojąc (łydki)', sets:4, repMin:15, repMax:15, note:'2 sekundy stopu w pełnym rozciągnięciu na dole.', inc:2.5},
+      {name:'Allahy (skłony na brzuch klęcząc przy wyciągu)', sets:4, repMin:12, repMax:15, note:'Obciążamy brzuch, żeby zbudować grube kostki.', inc:2.5},
+    ]
+  },
+  gB: {
+    label: 'Góra B',
+    priority: 'Maszyny na plecy i klatkę, góra klatki, ramiona',
+    exercises: [
+      {name:'Przyciąganie uchwytu maszyny na plecy (Hammer Row / wyciąg poziomy)', sets:4, repMin:8, repMax:10, note:'🔥 W 4. serii drop-set: po 10 powt. zrzucasz 30% ciężaru i dociągasz plecy do upadku.', dropset:true, inc:2.5},
+      {name:'Wyciskanie hantli skos 30°', sets:4, repMin:8, repMax:10, note:'Kąt 30° – pełna stabilizacja, ładujesz duży ciężar i budujesz górę klatki.', inc:2},
+      {name:'Dipsy (pompki na poręczach)', sets:3, repMin:8, repMax:10, note:'Dokładasz ciężar na pas.', inc:2.5},
+      {name:'Ściąganie drążka wyciągu pionowego do klatki', sets:3, repMin:10, repMax:12, note:'T,m-27.5+, D20+', inc:2.5},
+      {name:'Face Pulls (tył barku)', sets:4, repMin:12, repMax:15, note:'Spięcie z tyłu na 1 sekundę.', inc:1},
+      {name:'Prostowanie ramion na wyciągu (triceps – lina)', sets:3, repMin:10, repMax:12, note:'Na koniec ostatniej serii dopalasz krótkimi ruchami pulsacyjnymi.', inc:2},
+    ]
+  },
+  dB: {
+    label: 'Dół B',
+    priority: 'Suwnica, tył uda, stabilizacja',
+    exercises: [
+      {name:'Przysiad Hacka (Hack Squat) lub przysiad na suwnicy Smitha', sets:4, repMin:8, repMax:10, note:'Mocne obciążenie czworogłowych, schodź głęboko.', inc:2.5},
+      {name:'Uginanie nóg siedząc na maszynie (seated leg curl)', sets:4, repMin:10, repMax:12, note:'🔥 W ostatniej serii drop-set – zmniejsz ciężar i dopal do odcinki.', dropset:true, inc:2.5},
+      {name:'Prostowanie nóg na maszynie (leg extension)', sets:3, repMin:12, repMax:15, note:'Ostatnia seria drop-set.', dropset:true, inc:2.5},
+      {name:'Wspięcia na palce siedząc', sets:4, repMin:12, repMax:12, note:'', inc:2.5},
+      {name:'Wznosy nóg w zwisie na drążku (brzuch)', sets:3, repMin:null, repMax:null, note:'Maksymalna liczba powtórzeń.', inc:0},
+      {name:'Plank (deska)', sets:2, repMin:null, repMax:null, note:'Maksymalny czas (sekundy).', inc:0},
+    ]
+  }
+};
+
+let state = { currentUser: 'Maciek', currentDay: 'gA', data: {} };
+let lastSyncedJson = {}; // per user, guard against echo loop
+let unsubscribers = {};
+let saveTimers = {};
+
+function blankSets(count){
+  return Array.from({length:count}, ()=>({done:false, weight:'', reps:''}));
+}
+
+function ensureStructure(){
+  USERS.forEach(u=>{
+    if(!state.data[u]) state.data[u] = {};
+    Object.keys(DAYS).forEach(dKey=>{
+      if(!state.data[u][dKey]) state.data[u][dKey] = {};
+      DAYS[dKey].exercises.forEach((ex,i)=>{
+        if(!state.data[u][dKey][i]){
+          state.data[u][dKey][i] = {
+            sets: blankSets(ex.sets),
+            suggestedWeight: null,
+            suggestedRepMin: ex.repMin,
+            suggestedRepMax: ex.repMax,
+            history: []
+          };
+        }
+        const rec = state.data[u][dKey][i];
+        if(!rec.sets || !rec.sets.length) rec.sets = blankSets(ex.sets);
+        if(rec.suggestedRepMin === undefined) rec.suggestedRepMin = ex.repMin;
+        if(rec.suggestedRepMax === undefined) rec.suggestedRepMax = ex.repMax;
+        if(!rec.history) rec.history = [];
+      });
+    });
+  });
+}
+
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem(LOCAL_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state.currentUser = parsed.currentUser || 'Maciek';
+      state.currentDay = parsed.currentDay || 'gA';
+      state.data = parsed.data || {};
+    }
+  }catch(e){ console.error('Błąd wczytywania lokalnych danych', e); }
+  ensureStructure();
+}
+
+function saveLocal(){
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+}
+
+function setSyncStatus(status, label){
+  const el = document.getElementById('syncStatus');
+  el.className = 'sync-status ' + status;
+  document.getElementById('syncLabel').textContent = label;
+}
+
+function queueCloudSave(user){
+  clearTimeout(saveTimers[user]);
+  saveTimers[user] = setTimeout(()=> pushToCloud(user), 700);
+}
+
+async function pushToCloud(user){
+  try{
+    const payload = { data: state.data[user], updatedAt: serverTimestamp() };
+    const json = JSON.stringify(state.data[user]);
+    lastSyncedJson[user] = json;
+    await setDoc(doc(db, COLLECTION, user), payload, { merge:true });
+    setSyncStatus('online','sync na żywo');
+  }catch(e){
+    console.error('Błąd zapisu do chmury', e);
+    setSyncStatus('error','błąd chmury — lokalnie ok');
+  }
+}
+
+function subscribeUser(user){
+  if(unsubscribers[user]) return;
+  const ref = doc(db, COLLECTION, user);
+  unsubscribers[user] = onSnapshot(ref, (snap)=>{
+    if(!snap.exists()){
+      setSyncStatus('online','sync na żywo');
+      return;
+    }
+    const remote = snap.data();
+    const remoteJson = JSON.stringify(remote.data);
+    if(remoteJson === lastSyncedJson[user]) { setSyncStatus('online','sync na żywo'); return; }
+    state.data[user] = remote.data;
+    ensureStructure();
+    lastSyncedJson[user] = remoteJson;
+    saveLocal();
+    if(user === state.currentUser) renderExercises();
+    setSyncStatus('online','zaktualizowano ✓');
+  }, (err)=>{
+    console.error('Błąd nasłuchu chmury', err);
+    setSyncStatus('error','offline — dane lokalne');
+  });
+}
+
+function summarizeSets(sets){
+  const filled = sets.filter(s=> s.reps !== '' && s.reps !== null);
+  if(!filled.length) return null;
+  return filled.map(s=> (s.weight!=='' ? s.weight+'kg' : '—') + '×' + s.reps).join(', ');
+}
+
+function formatDate(d){
+  return new Date(d).toLocaleDateString('pl-PL', {day:'numeric', month:'short'});
+}
+
+function computeProgression(rec, ex){
+  const filled = rec.sets.filter(s=> s.reps !== '' && s.reps !== null && !isNaN(Number(s.reps)));
+  if(!filled.length) return;
+  const weights = filled.map(s=> Number(s.weight)||0);
+  const topWeight = Math.max(...weights);
+
+  if(ex.repMax === null){
+    // ćwiczenie na czas/max powtórzeń — bez wagi, tylko bijemy rekord
+    const bestReps = Math.max(...filled.map(s=>Number(s.reps)));
+    rec.bestRecord = Math.max(rec.bestRecord||0, bestReps);
+    return;
+  }
+
+  const allHitMax = filled.every(s=> Number(s.reps) >= ex.repMax);
+  const allHitMin = filled.every(s=> Number(s.reps) >= ex.repMin);
+  const inc = (ex.inc!==undefined ? ex.inc : DEFAULT_INCREMENT);
+
+  if(allHitMax){
+    rec.suggestedWeight = Math.round((topWeight + inc)*10)/10;
+    rec.suggestedRepMin = ex.repMin;
+    rec.suggestedRepMax = ex.repMax;
+  } else if(allHitMin){
+    rec.suggestedWeight = topWeight;
+    rec.suggestedRepMin = ex.repMin;
+    rec.suggestedRepMax = ex.repMax;
+  } else {
+    rec.suggestedWeight = topWeight;
+    rec.suggestedRepMin = ex.repMin;
+    rec.suggestedRepMax = ex.repMax;
+  }
+}
+
+function renderUserBar(){
+  const bar = document.getElementById('userBar');
+  bar.innerHTML = '';
+  USERS.forEach(u=>{
+    const b = document.createElement('button');
+    b.className = 'user-btn' + (u===state.currentUser ? ' active':'');
+    b.textContent = u;
+    b.onclick = ()=>{ state.currentUser = u; saveLocal(); renderAll(); };
+    bar.appendChild(b);
+  });
+}
+
+function renderDayBar(){
+  const bar = document.getElementById('dayBar');
+  bar.innerHTML = '';
+  Object.keys(DAYS).forEach(dKey=>{
+    const b = document.createElement('button');
+    b.className = 'day-btn' + (dKey===state.currentDay ? ' active':'');
+    b.textContent = DAYS[dKey].label;
+    b.onclick = ()=>{ state.currentDay = dKey; saveLocal(); renderAll(); };
+    bar.appendChild(b);
+  });
+}
+
+function onDataChanged(){
+  saveLocal();
+  queueCloudSave(state.currentUser);
+}
+
+function renderExercises(){
+  const day = DAYS[state.currentDay];
+  document.getElementById('dayTitle').textContent = day.label;
+  document.getElementById('dayPriority').textContent = 'Priorytet: ' + day.priority;
+
+  const list = document.getElementById('exerciseList');
+  list.innerHTML = '';
+
+  let totalSets = 0, doneSets = 0;
+
+  day.exercises.forEach((ex, i)=>{
+    const rec = state.data[state.currentUser][state.currentDay][i];
+
+    const card = document.createElement('div');
+    card.className = 'ex-card' + (ex.dropset ? ' dropset':'');
+
+    const head = document.createElement('div');
+    head.className = 'ex-head';
+    head.innerHTML = `
+      <div class="ex-num">${(i+1).toString().padStart(2,'0')}</div>
+      <div>
+        <div class="ex-title">${ex.name}</div>
+        <div class="ex-target">${rec.sets.length} serie${ex.repMax!==null ? ' × '+ex.repMin+'–'+ex.repMax+' powt.' : ''}</div>
+        ${ex.note ? `<div class="ex-note">${ex.note}</div>` : ''}
+      </div>`;
+    card.appendChild(head);
+
+    // Cel na dziś (automatyczny)
+    const targetBox = document.createElement('div');
+    targetBox.className = 'target-box';
+    if(ex.repMax === null){
+      targetBox.innerHTML = `<span class="tag">Cel</span><span class="val">Pobij rekord: <b>${rec.bestRecord ? rec.bestRecord : '—'}</b></span>`;
+    } else if(rec.suggestedWeight === null){
+      targetBox.innerHTML = `<span class="tag">Cel</span><span class="val">Ustal ciężar startowy w polu "kg" niżej — dziś budujemy punkt odniesienia.</span>`;
+    } else {
+      targetBox.innerHTML = `<span class="tag">Cel</span><span class="val"><b>${rec.suggestedWeight}kg</b> × ${rec.suggestedRepMin}–${rec.suggestedRepMax} na każdej serii</span>`;
+    }
+    card.appendChild(targetBox);
+
+    const table = document.createElement('table');
+    table.className = 'sets-table';
+    table.innerHTML = `<thead><tr><th>Seria</th><th>Kg</th><th>Powt.</th><th>✓</th></tr></thead>`;
+    const tbody = document.createElement('tbody');
+
+    rec.sets.forEach((s, si)=>{
+      totalSets++; if(s.done) doneSets++;
+      const tr = document.createElement('tr');
+      tr.className = 'set-row' + (s.done ? ' done':'');
+      const weightPlaceholder = rec.suggestedWeight !== null ? rec.suggestedWeight : '—';
+      const repsPlaceholder = ex.repMax !== null ? (rec.suggestedRepMin+'–'+rec.suggestedRepMax) : '—';
+      tr.innerHTML = `
+        <td>${si+1}</td>
+        <td>
+          <div class="weight-stepper">
+            <button type="button" class="step-btn minus">−</button>
+            <input type="number" inputmode="decimal" step="0.5" placeholder="${weightPlaceholder}" value="${s.weight}">
+            <button type="button" class="step-btn plus">+</button>
+          </div>
+        </td>
+        <td><input type="number" inputmode="numeric" placeholder="${repsPlaceholder}" value="${s.reps}"></td>
+        <td class="check-cell"><input type="checkbox" class="chk" ${s.done?'checked':''}></td>
+      `;
+      const wInput = tr.querySelector('input[type=number]');
+      const rInput = tr.querySelectorAll('input[type=number]')[1];
+      const chk = tr.querySelector('.chk');
+      const minusBtn = tr.querySelector('.minus');
+      const plusBtn = tr.querySelector('.plus');
+      const step = (ex.inc!==undefined && ex.inc>0) ? ex.inc : DEFAULT_INCREMENT;
+
+      wInput.oninput = ()=>{ s.weight = wInput.value; onDataChanged(); };
+      rInput.oninput = ()=>{ s.reps = rInput.value; onDataChanged(); };
+      chk.onchange = ()=>{ s.done = chk.checked; tr.classList.toggle('done', s.done); onDataChanged(); updateProgress(); };
+      minusBtn.onclick = ()=>{
+        const cur = Number(wInput.value) || Number(rec.suggestedWeight) || 0;
+        const next = Math.max(0, Math.round((cur - step)*10)/10);
+        wInput.value = next; s.weight = String(next); onDataChanged();
+      };
+      plusBtn.onclick = ()=>{
+        const cur = Number(wInput.value) || Number(rec.suggestedWeight) || 0;
+        const next = Math.round((cur + step)*10)/10;
+        wInput.value = next; s.weight = String(next); onDataChanged();
+      };
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    card.appendChild(table);
+
+    const setActions = document.createElement('div');
+    setActions.className = 'set-actions';
+    setActions.innerHTML = `<button type="button" class="add-set">+ Dodaj serię</button><button type="button" class="rm-set">− Usuń serię</button>`;
+    setActions.querySelector('.add-set').onclick = ()=>{
+      rec.sets.push({done:false, weight:'', reps:''});
+      onDataChanged(); renderExercises();
+    };
+    setActions.querySelector('.rm-set').onclick = ()=>{
+      if(rec.sets.length > 1) rec.sets.pop();
+      onDataChanged(); renderExercises();
+    };
+    card.appendChild(setActions);
+
+    const lastEntry = rec.history[rec.history.length-1];
+    const lastDiv = document.createElement('div');
+    lastDiv.className = 'last-time';
+    lastDiv.innerHTML = lastEntry
+      ? `Ostatnio (${formatDate(lastEntry.date)}): <b>${lastEntry.summary}</b>`
+      : `Ostatnio: brak zapisanych danych — to pierwszy raz na tym ćwiczeniu.`;
+    card.appendChild(lastDiv);
+
+    list.appendChild(card);
+  });
+
+  document.getElementById('progUser').textContent = state.currentUser + ' — ' + day.label;
+  const pct = totalSets ? Math.round((doneSets/totalSets)*100) : 0;
+  document.getElementById('progPct').textContent = pct + '%';
+  document.getElementById('progFill').style.width = pct + '%';
+}
+
+function updateProgress(){ renderExercises(); }
+
+function renderAll(){
+  renderUserBar();
+  renderDayBar();
+  renderExercises();
+  subscribeUser(state.currentUser);
+}
+
+document.getElementById('finishBtn').onclick = ()=>{
+  const day = DAYS[state.currentDay];
+  const today = new Date().toISOString();
+  let archived = 0;
+  day.exercises.forEach((ex,i)=>{
+    const rec = state.data[state.currentUser][state.currentDay][i];
+    const summary = summarizeSets(rec.sets);
+    if(summary){
+      computeProgression(rec, ex);
+      rec.history.push({date:today, summary});
+      if(rec.history.length > 10) rec.history.shift();
+      archived++;
+    }
+    rec.sets = blankSets(ex.sets);
+  });
+  onDataChanged();
+  renderExercises();
+  showToast(archived ? 'Trening zapisany i zsynchronizowany! 💪 Cele na następny raz są już przeliczone.' : 'Brak danych do zapisania — uzupełnijcie przynajmniej powtórzenia.');
+};
+
+document.getElementById('clearBtn').onclick = ()=>{
+  if(!confirm('Wyczyścić dzisiejsze zaznaczenia i wpisy dla ' + state.currentUser + ' (' + DAYS[state.currentDay].label + ')? Historia i cele zostaną zachowane.')) return;
+  const day = DAYS[state.currentDay];
+  day.exercises.forEach((ex,i)=>{
+    state.data[state.currentUser][state.currentDay][i].sets = blankSets(state.data[state.currentUser][state.currentDay][i].sets.length || ex.sets);
+  });
+  onDataChanged();
+  renderExercises();
+};
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+loadLocal();
+renderAll();
+setSyncStatus('', 'łączenie…');
+</script>
+</body>
+</html>
