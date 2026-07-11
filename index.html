@@ -716,7 +716,7 @@ document.getElementById('skipTurnBtn').onclick = ()=>{
   advanceTurn();
 };
 
-function advanceTurn(){
+function advanceTurn(focusExId){
   const ord = state.session.selected;
   if(ord.length < 2) return;
   let idx = ord.indexOf(state.currentUser);
@@ -724,6 +724,12 @@ function advanceTurn(){
   state.currentUser = ord[idx];
   saveLocal();
   renderAll();
+  if(focusExId){
+    requestAnimationFrame(()=>{
+      const el = document.getElementById('excard_' + focusExId);
+      if(el) el.scrollIntoView({ behavior:'smooth', block:'center' });
+    });
+  }
 }
 
 function renderDayBar(){
@@ -767,6 +773,7 @@ function renderExercises(){
 
     const card = document.createElement('div');
     card.className = 'ex-card' + (ex.dropset ? ' dropset':'') + (ex.isCustom ? ' custom':'');
+    card.id = 'excard_' + ex.id;
 
     const head = document.createElement('div');
     head.className = 'ex-head';
@@ -889,7 +896,7 @@ function renderExercises(){
         tr.classList.toggle('done', s.done);
         onDataChanged();
         if(s.done && wasOff && state.session.active){
-          advanceTurn();
+          advanceTurn(ex.id);
         } else {
           renderExercises();
         }
