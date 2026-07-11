@@ -80,6 +80,7 @@ h1 span{color:var(--red);}
   display:inline-block;background:var(--brass);color:var(--iron-900);width:16px;height:16px;border-radius:50%;
   font-size:10px;line-height:16px;text-align:center;margin-right:5px;font-weight:700;
 }
+.session-chips.locked .session-chip{opacity:0.55;cursor:default;}
 .session-actions{display:flex;gap:8px;margin-top:10px;}
 .session-actions button{
   flex:1;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;
@@ -87,7 +88,9 @@ h1 span{color:var(--red);}
 }
 .btn-start{background:linear-gradient(135deg,var(--green),#3f8f68);border-color:transparent;color:#0e0f12;}
 .btn-stop{background:var(--iron-900);color:var(--chalk-dim);}
+.btn-reset{background:var(--iron-900);color:var(--red);border-color:var(--red-dim);}
 .session-actions button:disabled{opacity:0.4;cursor:not-allowed;}
+.session-hint{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--chalk-dim);margin-top:8px;}
 
 .turn-banner{
   margin:14px 20px 0;background:linear-gradient(135deg, rgba(255,75,62,0.14), rgba(201,161,90,0.08));
@@ -255,12 +258,14 @@ h1 span{color:var(--red);}
 <div class="user-bar" id="userBar"></div>
 
 <div class="session-panel" id="sessionPanel">
-  <div class="session-title">Kto dziś trenuje? (kolejność = kolejność kliknięć)</div>
+  <div class="session-title" id="sessionTitle">Kto dziś trenuje? (kolejność = kolejność kliknięć)</div>
   <div class="session-chips" id="sessionChips"></div>
   <div class="session-actions">
     <button class="btn-start" id="startSessionBtn">Start naprzemiennie</button>
     <button class="btn-stop" id="stopSessionBtn" style="display:none;">Zakończ sesję</button>
+    <button class="btn-reset" id="resetSessionBtn">Resetuj kolejność</button>
   </div>
+  <div class="session-hint" id="sessionHint" style="display:none;"></div>
 </div>
 
 <div class="turn-banner" id="turnBanner" style="display:none;">
@@ -604,25 +609,32 @@ function renderUserBar(){
 function renderSessionPanel(){
   const chips = document.getElementById('sessionChips');
   chips.innerHTML = '';
+  chips.className = 'session-chips' + (state.session.active ? ' locked' : '');
   USERS.forEach(u=>{
     const idx = state.session.selected.indexOf(u);
     const chip = document.createElement('div');
     chip.className = 'session-chip' + (idx>=0 ? ' picked':'');
     chip.innerHTML = (idx>=0 ? `<span class="badge">${idx+1}</span>` : '') + u;
     chip.onclick = ()=>{
-      if(state.session.active) return;
+      // dotknięcie osoby zawsze wchodzi w tryb edycji kolejności — kończy aktywną sesję, żeby dało się ją przeustawić
+      if(state.session.active){ state.session.active = false; }
       const i = state.session.selected.indexOf(u);
       if(i>=0) state.session.selected.splice(i,1);
       else state.session.selected.push(u);
       saveLocal();
-      renderSessionPanel();
-      updateStartBtn();
+      renderAll();
     };
     chips.appendChild(chip);
   });
+  document.getElementById('sessionTitle').textContent = state.session.active
+    ? 'Sesja aktywna — dotknij osoby albo „Resetuj”, żeby ustawić od nowa'
+    : 'Kto dziś trenuje? (kolejność = kolejność kliknięć)';
   document.getElementById('startSessionBtn').style.display = state.session.active ? 'none' : 'block';
   document.getElementById('stopSessionBtn').style.display = state.session.active ? 'block' : 'none';
-  document.getElementById('sessionPanel').style.display = state.session.active ? 'none' : 'block';
+  const hint = document.getElementById('sessionHint');
+  hint.style.display = state.session.active ? 'block' : 'none';
+  hint.textContent = state.session.active ? 'Kolejność: ' + state.session.selected.join(' → ') : '';
+  document.getElementById('sessionPanel').style.display = 'block';
   updateStartBtn();
   renderTurnBanner();
 }
@@ -655,6 +667,12 @@ document.getElementById('startSessionBtn').onclick = ()=>{
 };
 document.getElementById('stopSessionBtn').onclick = ()=>{
   state.session.active = false;
+  saveLocal();
+  renderAll();
+};
+document.getElementById('resetSessionBtn').onclick = ()=>{
+  state.session.active = false;
+  state.session.selected = [];
   saveLocal();
   renderAll();
 };
