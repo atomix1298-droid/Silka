@@ -125,6 +125,21 @@ h1 span{color:var(--red);}
 .day-meta .day-priority{font-family:'Barlow Condensed',sans-serif;color:var(--brass);font-size:15px;margin-top:2px;letter-spacing:0.3px;}
 
 .exercise-list{padding:10px 20px 20px;display:flex;flex-direction:column;gap:14px;}
+.superset-group{
+  border:1.5px solid var(--brass);border-radius:calc(var(--radius) + 4px);padding:10px;
+  background:rgba(201,161,90,0.05);display:flex;flex-direction:column;gap:0;
+}
+.superset-tag{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;
+  color:var(--brass);text-transform:uppercase;padding:0 4px 8px;
+}
+.superset-group .ex-card{border-color:var(--iron-500);}
+.superset-connector{
+  display:flex;align-items:center;gap:8px;justify-content:center;padding:8px 0;
+  font-family:'Barlow Condensed',sans-serif;font-size:12.5px;color:var(--brass);letter-spacing:0.4px;
+  text-transform:uppercase;font-weight:700;
+}
+.superset-connector::before,.superset-connector::after{content:"";flex:1;height:1px;background:var(--iron-600);}
 .ex-card{background:var(--iron-800);border:1px solid var(--iron-600);border-radius:var(--radius);padding:16px;position:relative;overflow:hidden;}
 .ex-card.dropset::before{
   content:"DROP-SET";position:absolute;top:0;right:0;background:var(--red-dim);color:#ffcfc9;
@@ -144,6 +159,17 @@ h1 span{color:var(--red);}
 .edit-btn:active{color:var(--brass);}
 .ex-target{font-family:'Barlow Condensed',sans-serif;color:var(--brass);font-size:14px;margin-top:2px;}
 .ex-note{font-size:12.5px;color:var(--chalk-dim);margin-top:4px;line-height:1.4;}
+.prog-tag{
+  display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;font-weight:600;letter-spacing:0.3px;padding:4px 9px;border-radius:6px;
+}
+.prog-tag.linear{background:rgba(255,75,62,0.12);color:var(--red);border:1px solid var(--red-dim);}
+.prog-tag.wave{background:rgba(95,185,140,0.12);color:var(--green);border:1px solid rgba(95,185,140,0.3);}
+.tip-box{
+  margin-top:8px;background:rgba(201,161,90,0.07);border-left:3px solid var(--brass);border-radius:6px;
+  padding:8px 10px;font-size:12.5px;color:var(--chalk-dim);line-height:1.4;
+}
+.tip-box b{color:var(--brass);font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:0.3px;}
 .del-ex-btn{
   background:none;border:none;color:var(--chalk-dim);font-size:13px;cursor:pointer;flex-shrink:0;
   font-family:'Barlow Condensed',sans-serif;
@@ -319,87 +345,87 @@ const db = getFirestore(fbApp);
 const COLLECTION = "zelazna_trojka";
 const CONFIG_DOC = "_shared_config";
 
-const LOCAL_KEY = 'zelazna_trojka_v3';
+const LOCAL_KEY = 'zelazna_trojka_v4';
 const USERS = ['Maciek','Tomek','Daniel'];
 const DEFAULT_INCREMENT = 1.25;
 const CUSTOM_SENTINEL = '__custom__';
 
 const DAYS = {
-  gA: {
-    label: 'Góra A',
-    priority: 'Szerokość pleców, klatka piersiowa, izolacje',
+  pon: {
+    label: 'PUSH',
+    priority: 'Klatka, przód/bok barku, triceps',
     exercises: [
-      {name:'Wyciskanie sztangi na ławce poziomej', sets:4, repMin:6, repMax:8, note:'Jedyny wolny ciężar na klatkę — budujemy bazę siłową. 3 min przerwy.', inc:1.25,
+      {name:'Wyciskanie sztangi na ławce poziomej', sets:4, repMin:6, repMax:8, note:'Baza siłowa.', tip:'Łopatki ściągnięte i przygwożdżone do ławki, stopy mocno w podłodze, sztanga schodzi do dolnej części klatki.', inc:1.25, prog:'linear',
         alts:['Wyciskanie hantli na ławce poziomej','Wyciskanie na maszynie (chest press)','Wyciskanie sztangi na ławce skos górny']},
-      {name:'Podciąganie na drążku (lub ściąganie drążka wyciągu)', sets:4, repMin:8, repMax:10, note:'Z ciężarem na pasie.', inc:1.25,
-        alts:['Ściąganie drążka wyciągu chwytem szerokim','Podciąganie na maszynie asystującej','Pull-over na wyciągu górnym']},
-      {name:'Wyciskanie hantli nad głowę siedząc (barki)', sets:3, repMin:8, repMax:10, note:'', inc:1.25,
-        alts:['Wyciskanie sztangi OHP stojąc','Wyciskanie na maszynie barkowej','Arnold press hantlami']},
-      {name:'Wiosłowanie jednorącz na wyciągu dolnym siedząc', sets:3, repMin:10, repMax:12, note:'Mocne rozciągnięcie najszerszego grzbietu.', inc:1.25,
-        alts:['Wiosłowanie hantlą w opadzie tułowia','Wiosłowanie na maszynie (chest-supported row)','Wiosłowanie sztangą w opadzie']},
-      {name:'Wznosy bokiem z hantlami (boczny bark)', sets:4, repMin:12, repMax:15, note:'🔥 W 4. serii potrójny drop-set – do odcinki.', dropset:true, inc:1.25,
-        alts:['Wznosy bokiem na wyciągu jednorącz','Wznosy bokiem na maszynie','Wznosy bokiem w opadzie tułowia']},
-      {name:'Uginanie ramion na maszynie-modlitewniku (biceps)', sets:3, repMin:10, repMax:12, note:'🔥 W 3. serii drop-set – dopalenie do pełnego upadku.', dropset:true, inc:1.25,
-        alts:['Uginanie ramion ze sztangą stojąc','Uginanie ramion z hantlami na modlitewniku','Uginanie ramion na wyciągu dolnym']},
-    ]
-  },
-  dA: {
-    label: 'Dół A',
-    priority: 'Potężny Trap Bar, czworogłowe uda, brzuch z ciężarem',
-    exercises: [
-      {name:'Martwy ciąg ze sztangą Trap Bar (Hex Bar)', sets:4, repMin:6, repMax:8, note:'Wchodzisz do środka, plecy proste, brzuch twardy. Genialny bój pod całą sylwetkę.', inc:1.25,
-        alts:['Martwy ciąg klasyczny ze sztangą','Rumuński martwy ciąg ze sztangą','Martwy ciąg sumo']},
-      {name:'Suwnica', sets:3, repMin:10, repMax:12, note:'Zabójca czwórek i pośladków (na nogę).', inc:1.25,
-        alts:['Przysiad ze sztangą z tyłu','Przysiad na suwnicy Smitha','Wykroki na suwnicy']},
-      {name:'Uginanie nóg leżąc na maszynie (leg curl)', sets:4, repMin:10, repMax:12, note:'Kontroluj fazę opuszczania przez 3 sekundy.', inc:1.25,
-        alts:['Uginanie nóg siedząc na maszynie','Uginanie nóg stojąc jednonóż','Nordic curl (z partnerem)']},
-      {name:'Wspięcia na palce stojąc (łydki)', sets:4, repMin:15, repMax:15, note:'2 sekundy stopu w pełnym rozciągnięciu na dole.', inc:1.25,
-        alts:['Wspięcia na palce na suwnicy','Wspięcia na palce siedząc','Wspięcia na palce jednonóż z hantlą']},
-      {name:'Allahy (skłony na brzuch klęcząc przy wyciągu)', sets:4, repMin:12, repMax:15, note:'Obciążamy brzuch, żeby zbudować grube kostki.', inc:1.25,
-        alts:['Brzuszki na ławeczce ze skosem','Deska z obciążeniem','Unoszenie kolan w podporze (hanging knee raise)']},
-    ]
-  },
-  gB: {
-    label: 'Góra B',
-    priority: 'Maszyny na plecy i klatkę, góra klatki, ramiona',
-    exercises: [
-      {name:'Przyciąganie uchwytu maszyny na plecy (Hammer Row / wyciąg poziomy)', sets:4, repMin:8, repMax:10, note:'🔥 W 4. serii drop-set: po 10 powt. zrzucasz 30% ciężaru i dociągasz plecy do upadku.', dropset:true, inc:1.25,
-        alts:['Wiosłowanie sztangą T (T-bar row)','Wiosłowanie na maszynie siedząc','Ściąganie drążka wyciągu poziomego wąskim uchwytem']},
-      {name:'Wyciskanie hantli skos 30°', sets:4, repMin:8, repMax:10, note:'Kąt 30° – pełna stabilizacja, ładujesz duży ciężar i budujesz górę klatki.', inc:1.25,
-        alts:['Wyciskanie sztangi na ławce skos','Wyciskanie na maszynie skos (incline chest press)','Rozpiętki na skosie na wyciągu']},
-      {name:'Dipsy (pompki na poręczach)', sets:3, repMin:8, repMax:10, note:'Dokładasz ciężar na pas.', inc:1.25,
+      {name:'Wyciskanie na maszynie skośnej dodatniej (Incline Press/Smith)', sets:4, repMin:8, repMax:10, note:'🔥 W 4. serii drop-set.', tip:'Łokcie pod kątem ok. 30°, żeby pracowała góra klatki, a nie same barki.', dropset:true, inc:1.25, prog:'linear',
+        alts:['Wyciskanie hantli na ławce skos','Wyciskanie sztangi na ławce skos','Wyciskanie na Smith maszynie skos']},
+      {name:'Dipsy (pompki na poręczach)', sets:3, repMin:8, repMax:10, note:'Z ciężarem na pasie.', tip:'Lekkie pochylenie do przodu = klatka, pion = triceps. Nie schodź za nisko, jeśli czujesz ciągnięcie w barkach.', inc:1.25, prog:'linear',
         alts:['Wyciskanie na maszynie do dipów','Wyciskanie francuskie sztangą (triceps)','Pompki z obciążeniem']},
-      {name:'Ściąganie drążka wyciągu pionowego do klatki', sets:3, repMin:10, repMax:12, note:'T,m-27.5+, D20+', inc:1.25,
-        alts:['Ściąganie drążka chwytem wąskim','Podciąganie neutralnym chwytem','Pull-down jednorącz na wyciągu']},
-      {name:'Face Pulls (tył barku)', sets:4, repMin:12, repMax:15, note:'Spięcie z tyłu na 1 sekundę.', inc:1.25,
-        alts:['Odwrotne rozpiętki na maszynie (rear delt fly)','Rozpiętki tylnego barku z hantlami w opadzie','Face pull na linie jednorącz']},
-      {name:'Prostowanie ramion na wyciągu (triceps – lina)', sets:3, repMin:10, repMax:12, note:'Na koniec ostatniej serii dopalasz krótkimi ruchami pulsacyjnymi.', inc:1.25,
+      {name:'Wznosy bokiem z hantlami', sets:4, repMin:12, repMax:15, note:'🔥 W 4. serii potrójny drop-set.', tip:'Łokieć lekko wyżej niż nadgarstek, unoś do wysokości barków, nie huśtaj tułowiem żeby oszukać ciężar.', dropset:true, inc:1.25, prog:'wave',
+        alts:['Wznosy bokiem na wyciągu jednorącz','Wznosy bokiem na maszynie','Wznosy bokiem w opadzie tułowia']},
+      {name:'Prostowanie ramion na wyciągu (triceps – lina)', sets:3, repMin:10, repMax:12, note:'Ruchy pulsacyjne na koniec.', tip:'Łokcie przyklejone do tułowia przez cały ruch, na dole mocno wyprostuj i rozsuń linki.', inc:1.25, prog:'wave',
         alts:['Prostowanie ramion nad głową z linką','Wyciskanie francuskie z hantlą','Pompki na poręczach wąski chwyt']},
     ]
   },
-  dB: {
-    label: 'Dół B',
-    priority: 'Suwnica, tył uda, stabilizacja',
+  sro: {
+    label: 'PULL',
+    priority: 'Plecy, tył barku, biceps',
     exercises: [
-      {name:'Przysiad Hacka (Hack Squat) lub przysiad na suwnicy Smitha', sets:4, repMin:8, repMax:10, note:'Mocne obciążenie czworogłowych, schodź głęboko.', inc:1.25,
+      {name:'Podciąganie na drążku (lub ściąganie z góry)', sets:4, repMin:8, repMax:10, note:'', tip:'Zacznij od pełnego wyprostu ramion (dead hang), ściągnij łopatki w dół i do tyłu zanim zegniesz łokcie.', inc:1.25, prog:'linear',
+        alts:['Ściąganie drążka wyciągu chwytem szerokim','Podciąganie na maszynie asystującej','Pull-over na wyciągu górnym']},
+      {name:'Przyciąganie uchwytu maszyny na plecy (Hammer Row/Wyciąg poziomy)', sets:4, repMin:8, repMax:10, note:'🔥 W 4. serii drop-set.', tip:'Tułów stabilny, ciągnij łokciami do tyłu, na końcu mocno ściśnij plecy.', dropset:true, inc:1.25, prog:'linear',
+        alts:['Wiosłowanie sztangą T (T-bar row)','Wiosłowanie na maszynie siedząc','Ściąganie drążka wyciągu poziomego wąskim uchwytem']},
+      {name:'Wiosłowanie jednorącz na wyciągu dolnym siedząc', sets:3, repMin:10, repMax:12, note:'Mocne rozciągnięcie najszerszego.', tip:'Nie skręcaj tułowia, żeby oszukać ciężar — pozwól ramieniu w pełni się wyprostować na starcie.', inc:1.25, prog:'wave',
+        alts:['Wiosłowanie hantlą w opadzie tułowia','Wiosłowanie na maszynie (chest-supported row)','Wiosłowanie sztangą w opadzie']},
+      {name:'Face Pulls (tył barku)', sets:4, repMin:12, repMax:15, note:'', tip:'Ciągnij linę do twarzy z łokciami wysoko, na końcu mocno zewnętrznie rotuj przedramiona.', inc:1.25, prog:'wave',
+        alts:['Odwrotne rozpiętki na maszynie (rear delt fly)','Rozpiętki tylnego barku z hantlami w opadzie','Face pull na linie jednorącz']},
+      {name:'Uginanie ramion na maszynie-modlitewniku (biceps)', sets:4, repMin:10, repMax:12, note:'🔥 W 4. serii drop-set.', tip:'Nie odrywaj ramion od podpórki, pełny wyprost na dole bez blokowania stawu.', dropset:true, inc:1.25, prog:'wave',
+        alts:['Uginanie ramion ze sztangą stojąc','Uginanie ramion z hantlami na modlitewniku','Uginanie ramion na wyciągu dolnym']},
+    ]
+  },
+  pt: {
+    label: 'LEGS',
+    priority: 'Nogi + brzuch — jedyny dzień nóg, robisz go na 100%',
+    exercises: [
+      {name:'Martwy ciąg ze sztangą Trap Bar (Hex Bar)', sets:4, repMin:6, repMax:8, note:'Cała siła idzie tutaj — to jedyny dzień nóg.', tip:'Plecy proste przez cały ruch, sztanga blisko ciała, wstawaj poprzez wypchnięcie bioder — nie zaokrąglaj dolnego odcinka pleców.', inc:1.25, prog:'linear',
+        alts:['Martwy ciąg klasyczny ze sztangą','Rumuński martwy ciąg ze sztangą','Martwy ciąg sumo']},
+      {name:'Przysiad Hacka (Hack Squat) lub na suwnicy Smitha', sets:3, repMin:8, repMax:10, note:'Głęboko, czwórki mają płonąć.', tip:'Kolana w linii ze stopami, schodź głęboko, pięty mocno przyklejone do platformy.', inc:1.25, prog:'linear',
         alts:['Przysiad ze sztangą klasyczny','Prasa nożna (leg press)','Przysiad bułgarski z hantlami']},
-      {name:'Uginanie nóg siedząc na maszynie (seated leg curl)', sets:4, repMin:10, repMax:12, note:'🔥 W ostatniej serii drop-set – zmniejsz ciężar i dopal do odcinki.', dropset:true, inc:1.25,
+      {name:'Uginanie nóg siedząc na maszynie (Seated Leg Curl)', sets:4, repMin:10, repMax:12, note:'🔥 W 4. serii drop-set.', tip:'Kontroluj fazę opuszczania, nie odbijaj ciężaru, biodra przyklejone do siedziska.', dropset:true, inc:1.25, prog:'wave',
         alts:['Uginanie nóg leżąc na maszynie','Uginanie nóg stojąc jednonóż','Good morning ze sztangą']},
-      {name:'Prostowanie nóg na maszynie (leg extension)', sets:3, repMin:12, repMax:15, note:'Ostatnia seria drop-set.', dropset:true, inc:1.25,
+      {name:'Prostowanie nóg na maszynie (Leg Extension)', sets:3, repMin:12, repMax:15, note:'Dopalenie czwórek.', tip:'Krótka pauza w górnym punkcie, kontrolowany powrót — nie pozwól ciężarowi swobodnie opadać.', inc:1.25, prog:'wave',
         alts:['Przysiad przedni (front squat)','Wykroki chodzone z hantlami','Prostowanie nogi na maszynie jednonóż']},
-      {name:'Wspięcia na palce siedząc', sets:4, repMin:12, repMax:12, note:'', inc:1.25,
-        alts:['Wspięcia na palce stojąc','Wspięcia na palce na suwnicy','Wspięcia na palce jednonóż']},
-      {name:'Wznosy nóg w zwisie na drążku (brzuch)', sets:3, repMin:null, repMax:null, note:'Maksymalna liczba powtórzeń.', inc:0,
-        alts:['Brzuszki na macie','Russian twist z obciążeniem','Rolka do brzucha (ab wheel)']},
-      {name:'Plank (deska)', sets:2, repMin:null, repMax:null, note:'Maksymalny czas (sekundy).', inc:0,
-        alts:['Plank boczny','Plank z unoszeniem ręki/nogi','Deska z przenoszeniem ciężarka']},
+      {name:'Wspięcia na palce stojąc lub siedząc (łydki)', sets:4, repMin:15, repMax:15, note:'', tip:'Pełny zakres — mocne rozciągnięcie na dole (2 sek.) i pełne wspięcie na górze.', inc:1.25, prog:'wave',
+        alts:['Wspięcia na palce na suwnicy','Wspięcia na palce jednonóż z hantlą','Wspięcia na palce na prasie nożnej']},
+      {name:'Allahy (brzuch z ciężarem)', sets:4, repMin:12, repMax:15, note:'', tip:'Ruch idzie z bioder i brzucha, nie z pleców — trzymaj lekkie zaokrąglenie kręgosłupa.', inc:1.25, prog:'wave',
+        alts:['Brzuszki na ławeczce ze skosem','Deska z obciążeniem','Unoszenie kolan w podporze (hanging knee raise)']},
+    ]
+  },
+  nd: {
+    label: 'UPPER',
+    priority: 'Hipertrofia całej góry — super-serie (klatka+plecy, klatka+barki, biceps+triceps) na kosmiczną pompę',
+    exercises: [
+      {name:'Wyciskanie na maszynie poziomej (siedząc)', sets:3, repMin:10, repMax:12, note:'Super-seria 1/2: klatka + plecy.', tip:'Ustaw siedzisko tak, żeby uchwyty były na wysokości klatki, ściśnij łopatki przed startem ruchu.', inc:1.25, superset:'ss1', prog:'linear',
+        alts:['Wyciskanie hantli na ławce poziomej','Wyciskanie sztangi na ławce poziomej','Wyciskanie na maszynie Hammer (chest press)']},
+      {name:'Ściąganie drążka wyciągu pionowego', sets:3, repMin:10, repMax:12, note:'Super-seria 2/2: od razu po wyciskaniu, bez przerwy.', tip:'Ciągnij łokciami w dół, nie odchylaj mocno tułowia do tyłu, kontroluj powrót w górę.', inc:1.25, superset:'ss1', prog:'wave',
+        alts:['Ściąganie drążka chwytem wąskim','Podciąganie neutralnym chwytem','Pull-down jednorącz na wyciągu']},
+      {name:'Rozpiętki na maszynie (Butterfly)', sets:3, repMin:12, repMax:15, note:'Super-seria 1/2: mocne rozciągnięcie górnej klatki.', tip:'Lekko ugięte łokcie przez cały ruch, skup się na ściśnięciu klatki, nie na samym ciężarze.', inc:1.25, superset:'ss2', prog:'wave',
+        alts:['Rozpiętki z hantlami na ławce poziomej','Rozpiętki na wyciągu (cable fly)','Rozpiętki na skosie z hantlami']},
+      {name:'Wyciskanie hantli nad głowę siedząc', sets:3, repMin:8, repMax:10, note:'Super-seria 2/2: od razu po rozpiętkach, bez przerwy.', tip:'Nadgarstki nad łokciami, nie wypychaj mocno lędźwi do przodu — spinaj brzuch.', inc:1.25, superset:'ss2', prog:'linear',
+        alts:['Wyciskanie sztangi OHP stojąc','Wyciskanie na maszynie barkowej','Arnold press hantlami']},
+      {name:'Wznosy bokiem z hantlami', sets:4, repMin:12, repMax:15, note:'Dla szerokości barków.', tip:'Łokieć lekko wyżej niż nadgarstek, unoś do wysokości barków, nie huśtaj tułowiem żeby oszukać ciężar.', inc:1.25, prog:'wave',
+        alts:['Wznosy bokiem na wyciągu jednorącz','Wznosy bokiem na maszynie','Wznosy bokiem w opadzie tułowia']},
+      {name:'Uginanie na maszynie-modlitewniku', sets:3, repMin:10, repMax:12, note:'Super-seria 1/2: biceps.', tip:'Nie odrywaj ramion od podpórki, pełny wyprost na dole bez blokowania stawu.', inc:1.25, superset:'ss3', prog:'wave',
+        alts:['Uginanie ramion ze sztangą stojąc','Uginanie ramion z hantlami na modlitewniku','Uginanie ramion na wyciągu dolnym']},
+      {name:'Wyciskanie francuskie z hantlami leżąc (lub wyciąg)', sets:3, repMin:10, repMax:12, note:'Super-seria 2/2: od razu po biceps, bez przerwy — triceps.', tip:'Łokcie skierowane do sufitu i nieruchome, opuszczaj hantle za głowę kontrolowanym ruchem.', inc:1.25, superset:'ss3', prog:'wave',
+        alts:['Wyciskanie francuskie sztangą leżąc','Prostowanie ramion na wyciągu (lina)','Pompki na poręczach wąski chwyt']},
     ]
   }
 };
 
 let state = {
   currentUser: 'Maciek',
-  currentDay: 'gA',
+  currentDay: 'pon',
   data: {},
   session: { selected: [], active: false, turnIndex: 0 }
 };
@@ -421,13 +447,15 @@ function getExercisesForDay(dayKey){
     const ov = config.overrides[id];
     return {
       id, baseName: ex.name, name: (ov && ov.name) ? ov.name : ex.name,
-      sets: ex.sets, repMin: ex.repMin, repMax: ex.repMax, note: ex.note,
-      dropset: !!ex.dropset, inc: ex.inc, alts: ex.alts || [], isCustom:false
+      sets: ex.sets, repMin: ex.repMin, repMax: ex.repMax, note: ex.note, tip: ex.tip || '',
+      dropset: !!ex.dropset, inc: ex.inc, alts: ex.alts || [], isCustom:false, superset: ex.superset || null,
+      prog: ex.prog || 'wave'
     };
   });
   const custom = (config.customExercises[dayKey] || []).map(ce=>({
     id: ce.id, baseName: ce.name, name: ce.name, sets: ce.sets, repMin: ce.repMin,
-    repMax: ce.repMax, note: ce.note || '', dropset:false, inc: ce.inc, alts: [], isCustom:true
+    repMax: ce.repMax, note: ce.note || '', tip: ce.tip || '', dropset:false, inc: ce.inc, alts: [], isCustom:true, superset: null,
+    prog: ce.prog || 'wave'
   }));
   return builtin.concat(custom);
 }
@@ -465,7 +493,7 @@ function loadLocal(){
     if(raw){
       const parsed = JSON.parse(raw);
       state.currentUser = parsed.currentUser || 'Maciek';
-      state.currentDay = parsed.currentDay || 'gA';
+      state.currentDay = parsed.currentDay || 'pon';
       state.data = parsed.data || {};
       state.session = parsed.session || { selected: [], active:false, turnIndex:0 };
     }
@@ -582,16 +610,24 @@ function computeProgression(rec, ex){
     return;
   }
 
-  const allHitMax = filled.every(s=> Number(s.reps) >= ex.repMax);
   const inc = (ex.inc!==undefined ? ex.inc : DEFAULT_INCREMENT);
 
-  if(allHitMax){
+  if(ex.prog === 'linear'){
+    // Progresja liniowa: dokładamy ciężar co trening, trzymając się dolnego zakresu powtórzeń.
     rec.suggestedWeight = Math.round((topWeight + inc)*100)/100;
+    rec.suggestedRepMin = ex.repMin;
+    rec.suggestedRepMax = ex.repMax;
   } else {
-    rec.suggestedWeight = topWeight;
+    // Progresja falowa/powtórzeniowa: najpierw dobijamy górę zakresu powtórzeń, dopiero potem dokładamy ciężar.
+    const allHitMax = filled.every(s=> Number(s.reps) >= ex.repMax);
+    if(allHitMax){
+      rec.suggestedWeight = Math.round((topWeight + inc)*100)/100;
+    } else {
+      rec.suggestedWeight = topWeight;
+    }
+    rec.suggestedRepMin = ex.repMin;
+    rec.suggestedRepMax = ex.repMax;
   }
-  rec.suggestedRepMin = ex.repMin;
-  rec.suggestedRepMax = ex.repMax;
 }
 
 function renderUserBar(){
@@ -723,6 +759,7 @@ function renderExercises(){
 
   let totalSets = 0, doneSets = 0;
   const exercises = getExercisesForDay(state.currentDay);
+  let pendingSuperset = null;
 
   exercises.forEach((ex, i)=>{
     const rec = state.data[state.currentUser][state.currentDay][ex.id];
@@ -743,6 +780,11 @@ function renderExercises(){
         </div>
         <div class="ex-target">${rec.sets.length} serie${ex.repMax!==null ? ' × '+ex.repMin+'–'+ex.repMax+' powt.' : ''}</div>
         ${ex.note ? `<div class="ex-note">${ex.note}</div>` : ''}
+        ${ex.tip ? `<div class="tip-box"><b>💡 Pamiętaj:</b> ${ex.tip}</div>` : ''}
+        ${ex.repMax !== null ? (ex.prog === 'linear'
+          ? `<div class="prog-tag linear">📈 Progresja liniowa — dokładaj ${ex.inc>0?ex.inc+'kg':'ciężar'} co trening, trzymaj dolny zakres powt.</div>`
+          : `<div class="prog-tag wave">🌊 Progresja falowa — najpierw dobij górę zakresu powt., dopiero potem dołóż ciężar.</div>`
+        ) : ''}
       </div>`;
     card.appendChild(head);
 
@@ -889,8 +931,30 @@ function renderExercises(){
       : `Ostatnio: brak zapisanych danych — to pierwszy raz na tym ćwiczeniu.`;
     card.appendChild(lastDiv);
 
-    list.appendChild(card);
+    if(ex.superset){
+      if(pendingSuperset && pendingSuperset.group === ex.superset){
+        const connector = document.createElement('div');
+        connector.className = 'superset-connector';
+        connector.textContent = '⚡ od razu, bez przerwy ⚡';
+        pendingSuperset.wrapper.appendChild(connector);
+        pendingSuperset.wrapper.appendChild(card);
+        list.appendChild(pendingSuperset.wrapper);
+        pendingSuperset = null;
+      } else {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'superset-group';
+        const tag = document.createElement('div');
+        tag.className = 'superset-tag';
+        tag.textContent = '🔗 SUPER-SERIA';
+        wrapper.appendChild(tag);
+        wrapper.appendChild(card);
+        pendingSuperset = { group: ex.superset, wrapper };
+      }
+    } else {
+      list.appendChild(card);
+    }
   });
+  if(pendingSuperset){ list.appendChild(pendingSuperset.wrapper); pendingSuperset = null; }
 
   // dodawanie nowego ćwiczenia do tego dnia
   const addWrap = document.createElement('div');
@@ -906,6 +970,13 @@ function renderExercises(){
       </div>
       <label>Krok kg</label>
       <input type="number" id="newExInc" value="1.25" step="0.25" min="0">
+      <label>Typ progresji</label>
+      <select id="newExProg" style="background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk);border-radius:8px;padding:9px 10px;font-family:'Inter',sans-serif;font-size:14px;">
+        <option value="linear">📈 Liniowa — dokładaj ciężar co trening (główne wielostawowe)</option>
+        <option value="wave" selected>🌊 Falowa — najpierw powtórzenia, potem ciężar (izolacje/maszyny)</option>
+      </select>
+      <label>Wskazówka techniczna (opcjonalnie)</label>
+      <input type="text" id="newExTip" placeholder="np. Łokcie blisko tułowia przez cały ruch">
       <div class="form-actions">
         <button class="form-cancel" id="cancelAddEx" type="button">Anuluj</button>
         <button class="form-save" id="saveAddEx" type="button">Dodaj</button>
@@ -924,9 +995,11 @@ function renderExercises(){
     const repMin = Math.max(1, parseInt(addWrap.querySelector('#newExRepMin').value)||8);
     const repMax = Math.max(repMin, parseInt(addWrap.querySelector('#newExRepMax').value)||12);
     const inc = Math.max(0, parseFloat(addWrap.querySelector('#newExInc').value)||1.25);
+    const prog = addWrap.querySelector('#newExProg').value;
+    const tip = addWrap.querySelector('#newExTip').value.trim();
     const id = 'custom_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
     if(!config.customExercises[state.currentDay]) config.customExercises[state.currentDay] = [];
-    config.customExercises[state.currentDay].push({id, name, sets, repMin, repMax, inc, note:''});
+    config.customExercises[state.currentDay].push({id, name, sets, repMin, repMax, inc, prog, tip, note:''});
     onConfigChanged();
     renderExercises();
   };
