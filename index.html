@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ŻELAZNA TRÓJKA — Dziennik treningowy</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
@@ -23,7 +23,10 @@
 }
 
 *{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
+html,body{margin:0;padding:0;overscroll-behavior-y:contain;}
+body{-webkit-tap-highlight-color:transparent;}
+button,.chk,.session-chip,.day-btn,.user-btn{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;}
+input{touch-action:manipulation;}
 body{
   background:
     radial-gradient(circle at 15% 0%, #1b1d24 0%, var(--iron-900) 45%),
@@ -93,9 +96,9 @@ h1 span{color:var(--red);}
 .session-hint{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--chalk-dim);margin-top:8px;}
 
 .turn-banner{
-  margin:14px 20px 0;background:linear-gradient(135deg, rgba(255,75,62,0.14), rgba(201,161,90,0.08));
-  border:1px solid var(--red);border-radius:var(--radius);padding:12px 14px;display:flex;align-items:center;
-  justify-content:space-between;gap:8px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:40;margin:0 20px 0;background:linear-gradient(135deg, #2a1512, #241b0e);
+  border:1px solid var(--red);border-top:none;border-radius:0 0 var(--radius) var(--radius);padding:12px 14px;display:flex;align-items:center;
+  justify-content:space-between;gap:8px;flex-wrap:wrap;box-shadow:0 6px 16px rgba(0,0,0,0.35);
 }
 .turn-banner .who{font-family:'Barlow Condensed',sans-serif;font-size:15px;color:var(--chalk);}
 .turn-banner .who b{color:var(--red);font-size:17px;}
@@ -193,26 +196,26 @@ h1 span{color:var(--red);}
 .sets-table{width:100%;border-collapse:collapse;margin-top:12px;}
 .sets-table th{font-family:'Barlow Condensed',sans-serif;font-size:11px;text-transform:uppercase;color:var(--chalk-dim);letter-spacing:0.5px;text-align:center;padding-bottom:6px;font-weight:600;}
 .sets-table th:first-child{text-align:left;}
-.sets-table td{padding:4px 3px;vertical-align:middle;}
+.sets-table td{padding:5px 2px;vertical-align:middle;}
 .set-row td:first-child{font-family:'Barlow Condensed',sans-serif;color:var(--chalk-dim);font-size:14px;}
 
-.weight-stepper{display:flex;align-items:center;gap:3px;}
+.weight-stepper,.reps-stepper{display:flex;align-items:center;gap:2px;}
 .step-btn{
-  width:26px;height:32px;flex-shrink:0;background:var(--iron-700);border:1px solid var(--iron-600);color:var(--chalk);
-  border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;
+  width:30px;height:38px;flex-shrink:0;background:var(--iron-700);border:1px solid var(--iron-600);color:var(--chalk);
+  border-radius:7px;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;
 }
-.step-btn:active{background:var(--iron-600);}
+.step-btn:active{background:var(--brass);color:var(--iron-900);}
 
 .sets-table input[type=number]{
-  width:100%;min-width:44px;background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk);
-  border-radius:6px;padding:8px 2px;text-align:center;font-size:15px;font-family:'Inter',sans-serif;-moz-appearance:textfield;
+  width:100%;min-width:32px;background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk);
+  border-radius:7px;padding:9px 0;text-align:center;font-size:16px;font-family:'Inter',sans-serif;-moz-appearance:textfield;
 }
 .sets-table input[type=number]::-webkit-outer-spin-button,.sets-table input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
 .sets-table input:focus{outline:none;border-color:var(--brass);}
 .check-cell{text-align:center;}
-.chk{appearance:none;width:26px;height:26px;border-radius:6px;border:2px solid var(--iron-500);background:var(--iron-900);cursor:pointer;position:relative;transition:all .15s ease;}
+.chk{appearance:none;width:34px;height:34px;border-radius:8px;border:2px solid var(--iron-500);background:var(--iron-900);cursor:pointer;position:relative;transition:all .15s ease;}
 .chk:checked{background:var(--green);border-color:var(--green);}
-.chk:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0e0f12;font-weight:700;font-size:15px;}
+.chk:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0e0f12;font-weight:700;font-size:19px;}
 .set-row.done td{opacity:0.55;}
 
 .set-actions{display:flex;gap:8px;margin-top:10px;}
@@ -268,6 +271,31 @@ h1 span{color:var(--red);}
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
+.rest-timer{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(140%);
+  background:var(--iron-800);border:1.5px solid var(--brass);border-radius:16px;padding:12px 16px;
+  display:flex;align-items:center;gap:12px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  transition:transform .3s ease;min-width:290px;max-width:92vw;
+}
+.rest-timer.show{transform:translateX(-50%) translateY(0);}
+.rest-timer .rt-time{font-family:'Archivo Black',sans-serif;font-size:26px;color:var(--brass);min-width:64px;text-align:center;}
+.rest-timer.done .rt-time{color:var(--green);}
+.rest-timer .rt-info{flex:1;min-width:0;}
+.rest-timer .rt-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--chalk-dim);text-transform:uppercase;letter-spacing:0.4px;}
+.rest-timer .rt-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rest-timer .rt-btns{display:flex;gap:5px;}
+.rest-timer .rt-btns button{
+  background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk-dim);border-radius:8px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;padding:7px 8px;cursor:pointer;touch-action:manipulation;
+}
+.rest-timer .rt-btns button.rt-close{color:var(--red);}
+
+.wake-btn{
+  background:var(--iron-800);border:1px solid var(--iron-600);color:var(--chalk-dim);border-radius:20px;
+  padding:5px 10px;font-family:'Barlow Condensed',sans-serif;font-size:11px;cursor:pointer;margin-left:6px;touch-action:manipulation;
+}
+.wake-btn.active{color:var(--brass);border-color:var(--brass);background:rgba(201,161,90,0.12);}
+
 ::selection{background:var(--red);color:#fff;}
 </style>
 </head>
@@ -276,7 +304,11 @@ h1 span{color:var(--red);}
 <header>
   <div class="plate-mark">
     <div class="plate-title"><div class="disc"></div><h1>Żelazna <span>Trójka</span></h1></div>
-    <div class="sync-status" id="syncStatus"><div class="sync-dot"></div><span id="syncLabel">łączenie…</span></div>
+    <div style="display:flex;align-items:center;">
+      <div class="sync-status" id="syncStatus"><div class="sync-dot"></div><span id="syncLabel">łączenie…</span></div>
+      <button id="forceRefreshBtn" title="Wymuś pobranie z chmury" style="background:var(--iron-800);border:1px solid var(--iron-600);color:var(--chalk-dim);border-radius:20px;padding:5px 10px;font-family:'Barlow Condensed',sans-serif;font-size:11px;cursor:pointer;margin-left:6px;">🔄</button>
+      <button id="wakeLockBtn" class="wake-btn" title="Nie usypiaj ekranu podczas treningu" style="display:none;">🔆</button>
+    </div>
   </div>
   <div class="subtitle">Progresja ciężarem — Maciek · Tomek · Daniel</div>
 </header>
@@ -325,10 +357,23 @@ h1 span{color:var(--red);}
 
 <div class="toast" id="toast"></div>
 
+<div class="rest-timer" id="restTimer">
+  <div class="rt-time" id="rtTime">1:30</div>
+  <div class="rt-info">
+    <div class="rt-label">Odpoczynek</div>
+    <div class="rt-name" id="rtName">—</div>
+  </div>
+  <div class="rt-btns">
+    <button id="rtMinus15">−15</button>
+    <button id="rtPlus15">+15</button>
+    <button class="rt-close" id="rtClose">✕</button>
+  </div>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getFirestore, doc, setDoc, onSnapshot, serverTimestamp
+  getFirestore, doc, setDoc, getDoc, onSnapshot, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -521,6 +566,12 @@ function queueCloudSave(user){
   saveTimers[user] = setTimeout(()=> pushToCloud(user), 700);
 }
 
+function describeFirebaseError(e){
+  if(e && e.code === 'permission-denied') return 'brak uprawnień w Firestore — sprawdź reguły bazy';
+  if(e && e.code === 'unavailable') return 'brak połączenia — dane lokalne';
+  return 'błąd chmury — lokalnie ok';
+}
+
 async function pushToCloud(user){
   try{
     const payload = { data: state.data[user], updatedAt: serverTimestamp() };
@@ -530,7 +581,7 @@ async function pushToCloud(user){
     setSyncStatus('online','sync na żywo');
   }catch(e){
     console.error('Błąd zapisu do chmury', e);
-    setSyncStatus('error','błąd chmury — lokalnie ok');
+    setSyncStatus('error', describeFirebaseError(e));
   }
 }
 
@@ -547,7 +598,7 @@ async function pushConfigToCloud(){
     setSyncStatus('online','sync na żywo');
   }catch(e){
     console.error('Błąd zapisu konfiguracji', e);
-    setSyncStatus('error','błąd chmury — lokalnie ok');
+    setSyncStatus('error', describeFirebaseError(e));
   }
 }
 
@@ -567,8 +618,38 @@ function subscribeUser(user){
     setSyncStatus('online','zaktualizowano ✓');
   }, (err)=>{
     console.error('Błąd nasłuchu chmury', err);
-    setSyncStatus('error','offline — dane lokalne');
+    setSyncStatus('error', describeFirebaseError(err));
   });
+}
+
+async function forceRefresh(){
+  setSyncStatus('', 'odświeżam…');
+  try{
+    const snap = await getDoc(doc(db, COLLECTION, state.currentUser));
+    if(snap.exists()){
+      state.data[state.currentUser] = snap.data().data;
+      ensureStructure();
+      lastSyncedJson[state.currentUser] = JSON.stringify(state.data[state.currentUser]);
+      saveLocal();
+      renderExercises();
+    }
+    const cfgSnap = await getDoc(doc(db, COLLECTION, CONFIG_DOC));
+    if(cfgSnap.exists()){
+      config = cfgSnap.data().config || { overrides:{}, customExercises:{} };
+      if(!config.overrides) config.overrides = {};
+      if(!config.customExercises) config.customExercises = {};
+      lastSyncedConfigJson = JSON.stringify(config);
+      ensureStructure();
+      saveLocal();
+      renderExercises();
+    }
+    setSyncStatus('online', 'odświeżono ✓');
+    showToast('Dane odświeżone z chmury.');
+  }catch(e){
+    console.error('Błąd ręcznego odświeżania', e);
+    setSyncStatus('error', describeFirebaseError(e));
+    showToast('Nie udało się pobrać danych z chmury — ' + describeFirebaseError(e));
+  }
 }
 
 function subscribeConfig(){
@@ -873,7 +954,13 @@ function renderExercises(){
             <button type="button" class="step-btn plus">+</button>
           </div>
         </td>
-        <td><input type="number" inputmode="numeric" placeholder="${repsPlaceholder}" value="${s.reps}"></td>
+        <td>
+          <div class="reps-stepper">
+            <button type="button" class="step-btn reps-minus">−</button>
+            <input type="number" inputmode="numeric" placeholder="${repsPlaceholder}" value="${s.reps}">
+            <button type="button" class="step-btn reps-plus">+</button>
+          </div>
+        </td>
         <td class="check-cell"><input type="checkbox" class="chk" ${s.done?'checked':''}></td>
       `;
       const wInput = tr.querySelectorAll('input[type=number]')[0];
@@ -881,6 +968,8 @@ function renderExercises(){
       const chk = tr.querySelector('.chk');
       const minusBtn = tr.querySelector('.minus');
       const plusBtn = tr.querySelector('.plus');
+      const repsMinusBtn = tr.querySelector('.reps-minus');
+      const repsPlusBtn = tr.querySelector('.reps-plus');
       const step = (ex.inc!==undefined && ex.inc>0) ? ex.inc : DEFAULT_INCREMENT;
 
       wInput.oninput = ()=>{ s.weight = wInput.value; saveLocal(); queueCloudSave(state.currentUser); };
@@ -890,11 +979,26 @@ function renderExercises(){
         onDataChanged(); renderExercises();
       };
       rInput.oninput = ()=>{ s.reps = rInput.value; onDataChanged(); };
+      repsMinusBtn.onclick = ()=>{
+        const base = rec.suggestedRepMin !== undefined && rec.suggestedRepMin !== null ? rec.suggestedRepMin : 0;
+        const cur = rInput.value !== '' ? Number(rInput.value) : base;
+        const next = Math.max(0, cur - 1);
+        rInput.value = next; s.reps = String(next); onDataChanged();
+      };
+      repsPlusBtn.onclick = ()=>{
+        const base = rec.suggestedRepMin !== undefined && rec.suggestedRepMin !== null ? rec.suggestedRepMin : 0;
+        const cur = rInput.value !== '' ? Number(rInput.value) : base;
+        const next = cur + 1;
+        rInput.value = next; s.reps = String(next); onDataChanged();
+      };
       chk.onchange = ()=>{
         const wasOff = !s.done;
         s.done = chk.checked;
         tr.classList.toggle('done', s.done);
         onDataChanged();
+        if(s.done && wasOff){
+          startRestTimer(ex);
+        }
         if(s.done && wasOff && state.session.active){
           advanceTurn(ex.id);
         } else {
@@ -1038,9 +1142,10 @@ document.getElementById('finishBtn').onclick = ()=>{
       computeProgression(rec, ex);
       rec.history.push({date:today, summary});
       if(rec.history.length > 10) rec.history.shift();
+      rec.sets = blankSets(ex.sets); // czyścimy tylko to, co faktycznie zapisaliśmy do historii
       archived++;
     }
-    rec.sets = blankSets(ex.sets);
+    // ćwiczenia bez uzupełnionych danych zostają nietknięte — nic się nie resetuje
   });
   onDataChanged();
   renderExercises();
@@ -1065,6 +1170,96 @@ function showToast(msg){
   clearTimeout(showToast._tm);
   showToast._tm = setTimeout(()=>t.classList.remove('show'), 2600);
 }
+
+// ===== Timer odpoczynku między seriami =====
+let restInterval = null;
+let restRemaining = 0;
+
+function fmtTime(sec){
+  const m = Math.floor(sec/60);
+  const s = sec % 60;
+  return m + ':' + String(s).padStart(2,'0');
+}
+
+function startRestTimer(ex){
+  const restSec = ex.prog === 'linear' ? 150 : 75;
+  clearInterval(restInterval);
+  restRemaining = restSec;
+  const widget = document.getElementById('restTimer');
+  widget.classList.remove('done');
+  document.getElementById('rtName').textContent = ex.name;
+  document.getElementById('rtTime').textContent = fmtTime(restRemaining);
+  widget.classList.add('show');
+  restInterval = setInterval(()=>{
+    restRemaining--;
+    if(restRemaining <= 0){
+      document.getElementById('rtTime').textContent = 'Gotowe!';
+      widget.classList.add('done');
+      clearInterval(restInterval);
+      if('vibrate' in navigator) navigator.vibrate([300,120,300,120,300]);
+      setTimeout(()=>{ widget.classList.remove('show'); }, 3000);
+    } else {
+      document.getElementById('rtTime').textContent = fmtTime(restRemaining);
+    }
+  }, 1000);
+}
+
+function adjustRestTimer(delta){
+  if(!document.getElementById('restTimer').classList.contains('show')) return;
+  restRemaining = Math.max(0, restRemaining + delta);
+  document.getElementById('rtTime').textContent = fmtTime(restRemaining);
+  document.getElementById('restTimer').classList.remove('done');
+}
+
+document.getElementById('rtMinus15').onclick = ()=> adjustRestTimer(-15);
+document.getElementById('rtPlus15').onclick = ()=> adjustRestTimer(15);
+document.getElementById('rtClose').onclick = ()=>{
+  clearInterval(restInterval);
+  document.getElementById('restTimer').classList.remove('show');
+};
+
+// ===== Blokada usypiania ekranu (Wake Lock) =====
+let wakeLock = null;
+let wakeLockDesired = false;
+
+async function toggleWakeLock(){
+  const btn = document.getElementById('wakeLockBtn');
+  if(wakeLockDesired){
+    wakeLockDesired = false;
+    if(wakeLock){ try{ await wakeLock.release(); }catch(e){} }
+    wakeLock = null;
+    btn.classList.remove('active');
+    btn.textContent = '🔆';
+    showToast('Ekran może się teraz usypiać.');
+  } else {
+    try{
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLockDesired = true;
+      btn.classList.add('active');
+      btn.textContent = '💡';
+      showToast('Ekran nie zgaśnie podczas treningu.');
+      wakeLock.addEventListener('release', ()=>{ wakeLock = null; });
+    }catch(e){
+      console.error('Wake Lock błąd', e);
+    }
+  }
+}
+
+if('wakeLock' in navigator){
+  const btn = document.getElementById('wakeLockBtn');
+  btn.style.display = 'inline-block';
+  btn.onclick = toggleWakeLock;
+  document.addEventListener('visibilitychange', async ()=>{
+    if(document.visibilityState === 'visible' && wakeLockDesired && wakeLock === null){
+      try{
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', ()=>{ wakeLock = null; });
+      }catch(e){}
+    }
+  });
+}
+
+document.getElementById('forceRefreshBtn').onclick = ()=>{ forceRefresh(); };
 
 loadLocal();
 renderAll();
