@@ -39,34 +39,35 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 
-header{padding:28px 20px 18px;position:relative;overflow:hidden;border-bottom:1px solid var(--iron-600);}
+header{padding:18px 16px 14px;position:relative;overflow:hidden;border-bottom:1px solid var(--iron-600);}
 header::before{
   content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;
   background:radial-gradient(circle, rgba(255,75,62,0.16), transparent 70%);
 }
-.plate-mark{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;}
-.plate-title{display:flex;align-items:center;gap:12px;}
-.plate-mark .disc{width:34px;height:34px;border-radius:50%;border:5px solid var(--red);background:var(--iron-900);flex-shrink:0;position:relative;}
-.plate-mark .disc::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--iron-800);}
-h1{font-family:'Archivo Black',sans-serif;font-size:clamp(26px,7vw,38px);letter-spacing:0.5px;margin:0;line-height:0.95;text-transform:uppercase;}
+.plate-mark{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;flex-wrap:wrap;}
+.plate-title{display:flex;align-items:center;gap:10px;}
+.plate-mark .disc{width:28px;height:28px;border-radius:50%;border:4px solid var(--red);background:var(--iron-900);flex-shrink:0;position:relative;}
+.plate-mark .disc::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--iron-800);}
+h1{font-family:'Archivo Black',sans-serif;font-size:clamp(20px,6vw,32px);letter-spacing:0.5px;margin:0;line-height:0.95;text-transform:uppercase;}
 h1 span{color:var(--red);}
-.subtitle{font-family:'Barlow Condensed',sans-serif;font-weight:500;color:var(--chalk-dim);font-size:15px;letter-spacing:0.4px;margin-top:6px;}
+.subtitle{font-family:'Barlow Condensed',sans-serif;font-weight:500;color:var(--chalk-dim);font-size:13px;letter-spacing:0.4px;margin-top:4px;}
 .sync-status{
-  font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.5px;text-transform:uppercase;
-  padding:5px 10px;border-radius:20px;border:1px solid var(--iron-600);color:var(--chalk-dim);
-  white-space:nowrap;display:flex;align-items:center;gap:6px;
+  font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:0.4px;text-transform:uppercase;
+  padding:4px 8px;border-radius:18px;border:1px solid var(--iron-600);color:var(--chalk-dim);
+  white-space:nowrap;display:flex;align-items:center;gap:4px;
 }
-.sync-dot{width:7px;height:7px;border-radius:50%;background:var(--chalk-dim);}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--chalk-dim);}
 .sync-status.online .sync-dot{background:var(--green);box-shadow:0 0 6px var(--green);}
 .sync-status.online{color:var(--green);border-color:rgba(95,185,140,0.3);}
 .sync-status.error .sync-dot{background:var(--red);}
 .sync-status.error{color:var(--red);border-color:rgba(255,75,62,0.3);}
 
-.header-actions{display:flex;align-items:center;gap:6px;}
+.header-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
 .header-btn{
   background:var(--iron-800);border:1px solid var(--iron-600);color:var(--chalk-dim);
-  border-radius:20px;padding:5px 10px;font-family:'Barlow Condensed',sans-serif;
-  font-size:11px;cursor:pointer;transition:all .15s;
+  border-radius:18px;padding:4px 8px;font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;cursor:pointer;transition:all .15s;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:3px;
 }
 .header-btn:active{transform:scale(0.95);}
 .header-btn.active{color:var(--brass);border-color:var(--brass);background:rgba(201,161,90,0.12);}
@@ -220,27 +221,31 @@ h1 span{color:var(--red);}
 
 .sets-table{width:100%;border-collapse:collapse;margin-top:12px;}
 .sets-table th{font-family:'Barlow Condensed',sans-serif;font-size:11px;text-transform:uppercase;color:var(--chalk-dim);letter-spacing:0.5px;text-align:center;padding-bottom:6px;font-weight:600;}
-.sets-table th:first-child{text-align:left;}
+.sets-table th:first-child{text-align:left;width:40px;}
+.sets-table th:nth-child(2){width:38%;}
+.sets-table th:nth-child(3){width:38%;}
+.sets-table th:nth-child(4){width:50px;}
 .sets-table td{padding:5px 2px;vertical-align:middle;}
 .set-row td:first-child{font-family:'Barlow Condensed',sans-serif;color:var(--chalk-dim);font-size:14px;}
 
 .weight-stepper,.reps-stepper{display:flex;align-items:center;gap:2px;}
 .step-btn{
-  width:30px;height:38px;flex-shrink:0;background:var(--iron-700);border:1px solid var(--iron-600);color:var(--chalk);
-  border-radius:7px;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;
+  width:28px;height:36px;flex-shrink:0;background:var(--iron-700);border:1px solid var(--iron-600);color:var(--chalk);
+  border-radius:7px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;
 }
 .step-btn:active{background:var(--brass);color:var(--iron-900);}
 
 .sets-table input[type=number]{
-  width:100%;min-width:32px;background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk);
-  border-radius:7px;padding:9px 0;text-align:center;font-size:16px;font-family:'Inter',sans-serif;-moz-appearance:textfield;
+  width:100%;min-width:56px;background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk);
+  border-radius:7px;padding:8px 3px;text-align:center;font-size:14.5px;font-family:'Inter',sans-serif;
+  -moz-appearance:textfield;font-weight:600;
 }
 .sets-table input[type=number]::-webkit-outer-spin-button,.sets-table input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
 .sets-table input:focus{outline:none;border-color:var(--brass);}
 .check-cell{text-align:center;}
-.chk{appearance:none;width:34px;height:34px;border-radius:8px;border:2px solid var(--iron-500);background:var(--iron-900);cursor:pointer;position:relative;transition:all .15s ease;}
+.chk{appearance:none;width:32px;height:32px;border-radius:7px;border:2px solid var(--iron-500);background:var(--iron-900);cursor:pointer;position:relative;transition:all .15s ease;}
 .chk:checked{background:var(--green);border-color:var(--green);}
-.chk:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0e0f12;font-weight:700;font-size:19px;}
+.chk:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0e0f12;font-weight:700;font-size:18px;}
 .set-row.done td{opacity:0.55;}
 
 .quick-actions{display:flex;gap:6px;margin-top:8px;}
@@ -330,10 +335,10 @@ h1 span{color:var(--red);}
   <div class="plate-mark">
     <div class="plate-title"><div class="disc"></div><h1>Żelazna <span>Trójka</span></h1></div>
     <div class="header-actions">
-      <div class="sync-status" id="syncStatus"><div class="sync-dot"></div><span id="syncLabel">łączenie…</span></div>
-      <button id="forceRefreshBtn" class="header-btn" title="Wymuś pobranie z chmury">🔄</button>
-      <button id="wakeLockBtn" class="header-btn" title="Nie usypiaj ekranu" style="display:none;">🔆</button>
+      <div class="sync-status" id="syncStatus"><div class="sync-dot"></div><span id="syncLabel">sync</span></div>
       <button id="soundBtn" class="header-btn" title="Powiadomienia głosowe">🔊</button>
+      <button id="wakeLockBtn" class="header-btn" title="Nie usypiaj ekranu" style="display:none;">🔆</button>
+      <button id="forceRefreshBtn" class="header-btn" title="Odśwież z chmury">🔄</button>
     </div>
   </div>
   <div class="subtitle">Progresja ciężarem — Maciek · Tomek · Daniel</div>
@@ -1427,18 +1432,17 @@ if('wakeLock' in navigator){
 }
 
 // ===== PRZYCISK DŹWIĘKU =====
-document.getElementById('soundBtn').onclick = ()=>{
+const soundBtn = document.getElementById('soundBtn');
+soundBtn.classList.toggle('active', soundEnabled);
+soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+
+soundBtn.onclick = ()=>{
   soundEnabled = !soundEnabled;
   localStorage.setItem('soundEnabled', soundEnabled);
-  const btn = document.getElementById('soundBtn');
-  btn.classList.toggle('active', soundEnabled);
-  btn.textContent = soundEnabled ? '🔊' : '🔇';
-  showToast(soundEnabled ? 'Powiadomienia głosowe włączone' : 'Powiadomienia głosowe wyłączone');
+  soundBtn.classList.toggle('active', soundEnabled);
+  soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+  showToast(soundEnabled ? 'Powiadomienia głosowe włączone ✓' : 'Powiadomienia głosowe wyłączone');
 };
-
-// inicjalizacja stanu przycisku dźwięku
-document.getElementById('soundBtn').classList.toggle('active', soundEnabled);
-document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
 
 document.getElementById('forceRefreshBtn').onclick = ()=>{ forceRefresh(); };
 
