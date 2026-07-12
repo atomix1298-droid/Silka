@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>ŻELAZNA TRÓJKA — Dziennik treningowy</title>
+<title>ŻELAZNA TRÓJKA — Dziennik treningowy v2</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -19,6 +19,7 @@
   --red-dim:#7a2b26;
   --brass:#c9a15a;
   --green:#5fb98c;
+  --blue:#4a9eff;
   --radius:10px;
 }
 
@@ -61,17 +62,33 @@ h1 span{color:var(--red);}
 .sync-status.error .sync-dot{background:var(--red);}
 .sync-status.error{color:var(--red);border-color:rgba(255,75,62,0.3);}
 
+.header-actions{display:flex;align-items:center;gap:6px;}
+.header-btn{
+  background:var(--iron-800);border:1px solid var(--iron-600);color:var(--chalk-dim);
+  border-radius:20px;padding:5px 10px;font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;cursor:pointer;transition:all .15s;
+}
+.header-btn:active{transform:scale(0.95);}
+.header-btn.active{color:var(--brass);border-color:var(--brass);background:rgba(201,161,90,0.12);}
+
 .user-bar{display:flex;gap:8px;padding:16px 20px 0;flex-wrap:wrap;}
 .user-btn{
   flex:1;min-width:96px;background:var(--iron-800);border:1px solid var(--iron-600);color:var(--chalk-dim);
   font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:1px;text-transform:uppercase;
-  padding:12px 8px;border-radius:var(--radius);cursor:pointer;transition:all .15s ease;
+  padding:12px 8px;border-radius:var(--radius);cursor:pointer;transition:all .15s ease;position:relative;
 }
 .user-btn:active{transform:scale(0.97);}
 .user-btn.active{background:linear-gradient(135deg,var(--red),#c9372a);border-color:var(--red);color:#fff;box-shadow:0 4px 14px rgba(255,75,62,0.28);}
+.user-indicator{
+  position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;
+  background:var(--green);box-shadow:0 0 8px var(--green);display:none;
+}
+.user-btn.active .user-indicator{display:block;}
 
 .session-panel{margin:14px 20px 0;background:var(--iron-800);border:1px solid var(--iron-600);border-radius:var(--radius);padding:12px 14px;}
-.session-title{font-family:'Barlow Condensed',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.6px;color:var(--chalk-dim);margin-bottom:8px;}
+.session-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.session-title{font-family:'Barlow Condensed',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.6px;color:var(--chalk-dim);}
+.session-timer{font-family:'Archivo Black',sans-serif;color:var(--brass);font-size:16px;display:none;}
 .session-chips{display:flex;gap:8px;flex-wrap:wrap;}
 .session-chip{
   position:relative;background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk-dim);
@@ -193,6 +210,14 @@ h1 span{color:var(--red);}
 .target-box .val{font-family:'Barlow Condensed',sans-serif;font-size:15.5px;color:var(--chalk);}
 .target-box .val b{color:var(--brass);}
 
+.user-progress-row{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;}
+.user-prog-badge{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;padding:3px 8px;border-radius:5px;
+  border:1px solid var(--iron-600);background:var(--iron-900);color:var(--chalk-dim);
+}
+.user-prog-badge.completed{background:rgba(95,185,140,0.15);border-color:var(--green);color:var(--green);}
+.user-prog-badge.partial{background:rgba(201,161,90,0.15);border-color:var(--brass);color:var(--brass);}
+
 .sets-table{width:100%;border-collapse:collapse;margin-top:12px;}
 .sets-table th{font-family:'Barlow Condensed',sans-serif;font-size:11px;text-transform:uppercase;color:var(--chalk-dim);letter-spacing:0.5px;text-align:center;padding-bottom:6px;font-weight:600;}
 .sets-table th:first-child{text-align:left;}
@@ -218,6 +243,14 @@ h1 span{color:var(--red);}
 .chk:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0e0f12;font-weight:700;font-size:19px;}
 .set-row.done td{opacity:0.55;}
 
+.quick-actions{display:flex;gap:6px;margin-top:8px;}
+.quick-actions button{
+  flex:1;background:var(--iron-700);border:1px solid var(--iron-600);color:var(--chalk-dim);
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;text-transform:uppercase;
+  padding:7px 6px;border-radius:7px;cursor:pointer;letter-spacing:0.3px;
+}
+.quick-actions button:active{background:var(--iron-600);}
+
 .set-actions{display:flex;gap:8px;margin-top:10px;}
 .set-actions button{
   flex:1;background:var(--iron-900);border:1px dashed var(--iron-600);color:var(--chalk-dim);
@@ -236,7 +269,7 @@ h1 span{color:var(--red);}
 }
 .add-ex-form{background:var(--iron-800);border:1px solid var(--brass);border-radius:var(--radius);padding:14px;display:none;flex-direction:column;gap:8px;}
 .add-ex-form.open{display:flex;}
-.add-ex-form input{
+.add-ex-form input,.add-ex-form select{
   background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk);border-radius:8px;
   padding:9px 10px;font-family:'Inter',sans-serif;font-size:14px;
 }
@@ -271,30 +304,22 @@ h1 span{color:var(--red);}
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
-.rest-timer{
-  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(140%);
-  background:var(--iron-800);border:1.5px solid var(--brass);border-radius:16px;padding:12px 16px;
-  display:flex;align-items:center;gap:12px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,0.5);
-  transition:transform .3s ease;min-width:290px;max-width:92vw;
+.achievement-popup{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.8);
+  background:linear-gradient(135deg, #2a1512, #1a1a0e);border:2px solid var(--brass);
+  border-radius:16px;padding:24px;z-index:100;opacity:0;pointer-events:none;
+  transition:all .4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);text-align:center;max-width:320px;
 }
-.rest-timer.show{transform:translateX(-50%) translateY(0);}
-.rest-timer .rt-time{font-family:'Archivo Black',sans-serif;font-size:26px;color:var(--brass);min-width:64px;text-align:center;}
-.rest-timer.done .rt-time{color:var(--green);}
-.rest-timer .rt-info{flex:1;min-width:0;}
-.rest-timer .rt-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--chalk-dim);text-transform:uppercase;letter-spacing:0.4px;}
-.rest-timer .rt-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.rest-timer .rt-btns{display:flex;gap:5px;}
-.rest-timer .rt-btns button{
-  background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk-dim);border-radius:8px;
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;padding:7px 8px;cursor:pointer;touch-action:manipulation;
+.achievement-popup.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;}
+.achievement-popup .icon{font-size:64px;margin-bottom:12px;}
+.achievement-popup .title{font-family:'Archivo Black',sans-serif;font-size:24px;color:var(--brass);margin-bottom:8px;}
+.achievement-popup .desc{font-family:'Barlow Condensed',sans-serif;font-size:16px;color:var(--chalk-dim);}
+.achievement-popup button{
+  margin-top:16px;padding:10px 24px;background:var(--brass);color:var(--iron-900);
+  border:none;border-radius:8px;font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:14px;cursor:pointer;text-transform:uppercase;
 }
-.rest-timer .rt-btns button.rt-close{color:var(--red);}
-
-.wake-btn{
-  background:var(--iron-800);border:1px solid var(--iron-600);color:var(--chalk-dim);border-radius:20px;
-  padding:5px 10px;font-family:'Barlow Condensed',sans-serif;font-size:11px;cursor:pointer;margin-left:6px;touch-action:manipulation;
-}
-.wake-btn.active{color:var(--brass);border-color:var(--brass);background:rgba(201,161,90,0.12);}
 
 ::selection{background:var(--red);color:#fff;}
 </style>
@@ -304,10 +329,11 @@ h1 span{color:var(--red);}
 <header>
   <div class="plate-mark">
     <div class="plate-title"><div class="disc"></div><h1>Żelazna <span>Trójka</span></h1></div>
-    <div style="display:flex;align-items:center;">
+    <div class="header-actions">
       <div class="sync-status" id="syncStatus"><div class="sync-dot"></div><span id="syncLabel">łączenie…</span></div>
-      <button id="forceRefreshBtn" title="Wymuś pobranie z chmury" style="background:var(--iron-800);border:1px solid var(--iron-600);color:var(--chalk-dim);border-radius:20px;padding:5px 10px;font-family:'Barlow Condensed',sans-serif;font-size:11px;cursor:pointer;margin-left:6px;">🔄</button>
-      <button id="wakeLockBtn" class="wake-btn" title="Nie usypiaj ekranu podczas treningu" style="display:none;">🔆</button>
+      <button id="forceRefreshBtn" class="header-btn" title="Wymuś pobranie z chmury">🔄</button>
+      <button id="wakeLockBtn" class="header-btn" title="Nie usypiaj ekranu" style="display:none;">🔆</button>
+      <button id="soundBtn" class="header-btn" title="Powiadomienia głosowe">🔊</button>
     </div>
   </div>
   <div class="subtitle">Progresja ciężarem — Maciek · Tomek · Daniel</div>
@@ -316,7 +342,10 @@ h1 span{color:var(--red);}
 <div class="user-bar" id="userBar"></div>
 
 <div class="session-panel" id="sessionPanel">
-  <div class="session-title" id="sessionTitle">Kto dziś trenuje? (kolejność = kolejność kliknięć)</div>
+  <div class="session-header">
+    <div class="session-title" id="sessionTitle">Kto dziś trenuje?</div>
+    <div class="session-timer" id="sessionTimer">⏱️ 0:00</div>
+  </div>
   <div class="session-chips" id="sessionChips"></div>
   <div class="session-actions">
     <button class="btn-start" id="startSessionBtn">Start naprzemiennie</button>
@@ -357,17 +386,11 @@ h1 span{color:var(--red);}
 
 <div class="toast" id="toast"></div>
 
-<div class="rest-timer" id="restTimer">
-  <div class="rt-time" id="rtTime">1:30</div>
-  <div class="rt-info">
-    <div class="rt-label">Odpoczynek</div>
-    <div class="rt-name" id="rtName">—</div>
-  </div>
-  <div class="rt-btns">
-    <button id="rtMinus15">−15</button>
-    <button id="rtPlus15">+15</button>
-    <button class="rt-close" id="rtClose">✕</button>
-  </div>
+<div class="achievement-popup" id="achievementPopup">
+  <div class="icon">🏆</div>
+  <div class="title" id="achTitle">Gratulacje!</div>
+  <div class="desc" id="achDesc">Osiągnięcie odblokowane</div>
+  <button id="achClose">OK</button>
 </div>
 
 <script type="module">
@@ -390,10 +413,12 @@ const db = getFirestore(fbApp);
 const COLLECTION = "zelazna_trojka";
 const CONFIG_DOC = "_shared_config";
 
-const LOCAL_KEY = 'zelazna_trojka_v4';
+const LOCAL_KEY = 'zelazna_trojka_v5';
 const USERS = ['Maciek','Tomek','Daniel'];
 const DEFAULT_INCREMENT = 1.25;
 const CUSTOM_SENTINEL = '__custom__';
+
+let soundEnabled = localStorage.getItem('soundEnabled') !== 'false';
 
 const DAYS = {
   pon: {
@@ -472,7 +497,7 @@ let state = {
   currentUser: 'Maciek',
   currentDay: 'pon',
   data: {},
-  session: { selected: [], active: false, turnIndex: 0 }
+  session: { selected: [], active: false, turnIndex: 0, startTime: null }
 };
 let config = { overrides: {}, customExercises: {} };
 
@@ -481,6 +506,7 @@ let lastSyncedConfigJson = null;
 let unsubscribers = {};
 let saveTimers = {};
 let configSaveTimer = null;
+let sessionTimerInterval = null;
 
 function blankSets(count){
   return Array.from({length:count}, ()=>({done:false, weight:'', reps:''}));
@@ -540,7 +566,7 @@ function loadLocal(){
       state.currentUser = parsed.currentUser || 'Maciek';
       state.currentDay = parsed.currentDay || 'pon';
       state.data = parsed.data || {};
-      state.session = parsed.session || { selected: [], active:false, turnIndex:0 };
+      state.session = parsed.session || { selected: [], active:false, turnIndex:0, startTime:null };
     }
     const rawCfg = localStorage.getItem(LOCAL_KEY+'_config');
     if(rawCfg) config = JSON.parse(rawCfg);
@@ -567,9 +593,9 @@ function queueCloudSave(user){
 }
 
 function describeFirebaseError(e){
-  if(e && e.code === 'permission-denied') return 'brak uprawnień w Firestore — sprawdź reguły bazy';
-  if(e && e.code === 'unavailable') return 'brak połączenia — dane lokalne';
-  return 'błąd chmury — lokalnie ok';
+  if(e && e.code === 'permission-denied') return 'brak uprawnień w Firestore';
+  if(e && e.code === 'unavailable') return 'brak połączenia';
+  return 'błąd chmury';
 }
 
 async function pushToCloud(user){
@@ -694,12 +720,10 @@ function computeProgression(rec, ex){
   const inc = (ex.inc!==undefined ? ex.inc : DEFAULT_INCREMENT);
 
   if(ex.prog === 'linear'){
-    // Progresja liniowa: dokładamy ciężar co trening, trzymając się dolnego zakresu powtórzeń.
     rec.suggestedWeight = Math.round((topWeight + inc)*100)/100;
     rec.suggestedRepMin = ex.repMin;
     rec.suggestedRepMax = ex.repMax;
   } else {
-    // Progresja falowa/powtórzeniowa: najpierw dobijamy górę zakresu powtórzeń, dopiero potem dokładamy ciężar.
     const allHitMax = filled.every(s=> Number(s.reps) >= ex.repMax);
     if(allHitMax){
       rec.suggestedWeight = Math.round((topWeight + inc)*100)/100;
@@ -711,14 +735,67 @@ function computeProgression(rec, ex){
   }
 }
 
+// ===== FUNKCJE GŁOSOWE =====
+function speak(text){
+  if(!soundEnabled) return;
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'pl-PL';
+    utterance.rate = 1.2;
+    utterance.pitch = 1.0;
+    speechSynthesis.speak(utterance);
+  }
+}
+
+function notifyTurn(userName){
+  if('vibrate' in navigator) navigator.vibrate([100, 50, 100]);
+  showToast(`🔥 Teraz ${userName}!`);
+  speak(`Teraz ${userName}`);
+}
+
+// ===== TIMER SESJI =====
+function startSessionTimer(){
+  state.session.startTime = Date.now();
+  updateSessionTimer();
+  sessionTimerInterval = setInterval(updateSessionTimer, 1000);
+  document.getElementById('sessionTimer').style.display = 'block';
+}
+
+function updateSessionTimer(){
+  if(!state.session.startTime) return;
+  const elapsed = Math.floor((Date.now() - state.session.startTime) / 1000);
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+  document.getElementById('sessionTimer').textContent = 
+    `⏱️ ${mins}:${String(secs).padStart(2,'0')}`;
+}
+
+function stopSessionTimer(){
+  clearInterval(sessionTimerInterval);
+  sessionTimerInterval = null;
+  if(state.session.startTime){
+    const totalMins = Math.floor((Date.now() - state.session.startTime) / 60000);
+    showToast(`Trening trwał ${totalMins} minut! 💪`);
+    state.session.startTime = null;
+  }
+  document.getElementById('sessionTimer').style.display = 'none';
+}
+
+// ===== SESJA NAPRZEMIENIA =====
 function renderUserBar(){
   const bar = document.getElementById('userBar');
   bar.innerHTML = '';
   USERS.forEach(u=>{
     const b = document.createElement('button');
     b.className = 'user-btn' + (u===state.currentUser ? ' active':'');
-    b.textContent = u;
-    b.onclick = ()=>{ state.currentUser = u; saveLocal(); renderAll(); };
+    b.innerHTML = u + '<div class="user-indicator"></div>';
+    b.onclick = ()=>{ 
+      state.currentUser = u; 
+      saveLocal(); 
+      renderAll(); 
+      notifyTurn(u);
+    };
     bar.appendChild(b);
   });
 }
@@ -733,8 +810,7 @@ function renderSessionPanel(){
     chip.className = 'session-chip' + (idx>=0 ? ' picked':'');
     chip.innerHTML = (idx>=0 ? `<span class="badge">${idx+1}</span>` : '') + u;
     chip.onclick = ()=>{
-      // dotknięcie osoby zawsze wchodzi w tryb edycji kolejności — kończy aktywną sesję, żeby dało się ją przeustawić
-      if(state.session.active){ state.session.active = false; }
+      if(state.session.active){ state.session.active = false; stopSessionTimer(); }
       const i = state.session.selected.indexOf(u);
       if(i>=0) state.session.selected.splice(i,1);
       else state.session.selected.push(u);
@@ -744,7 +820,7 @@ function renderSessionPanel(){
     chips.appendChild(chip);
   });
   document.getElementById('sessionTitle').textContent = state.session.active
-    ? 'Sesja aktywna — dotknij osoby albo „Resetuj”, żeby ustawić od nowa'
+    ? 'Sesja aktywna — dotknij osoby żeby zmienić'
     : 'Kto dziś trenuje? (kolejność = kolejność kliknięć)';
   document.getElementById('startSessionBtn').style.display = state.session.active ? 'none' : 'block';
   document.getElementById('stopSessionBtn').style.display = state.session.active ? 'block' : 'none';
@@ -779,23 +855,68 @@ document.getElementById('startSessionBtn').onclick = ()=>{
   if(state.session.selected.length < 2) return;
   state.session.active = true;
   state.currentUser = state.session.selected[0];
+  startSessionTimer();
   saveLocal();
   renderAll();
+  notifyTurn(state.currentUser);
 };
+
 document.getElementById('stopSessionBtn').onclick = ()=>{
   state.session.active = false;
+  stopSessionTimer();
   saveLocal();
   renderAll();
 };
+
 document.getElementById('resetSessionBtn').onclick = ()=>{
   state.session.active = false;
   state.session.selected = [];
+  stopSessionTimer();
   saveLocal();
   renderAll();
 };
+
 document.getElementById('skipTurnBtn').onclick = ()=>{
   advanceTurn();
 };
+
+// ===== INTELIGENTNE PRZEŁĄCZANIE KOLEJKI =====
+function advanceTurnSmart(exId, completedSetIndex){
+  const ord = state.session.selected;
+  if(ord.length < 2) return;
+  
+  const currentUserIndex = ord.indexOf(state.currentUser);
+  
+  // Znajdź następną osobę, która jeszcze nie wykonała tej serii w tym ćwiczeniu
+  let found = false;
+  for(let i = 1; i < ord.length; i++){
+    const nextUserIndex = (currentUserIndex + i) % ord.length;
+    const nextUser = ord[nextUserIndex];
+    
+    const nextUserRec = state.data[nextUser][state.currentDay][exId];
+    if(nextUserRec && nextUserRec.sets[completedSetIndex] && !nextUserRec.sets[completedSetIndex].done){
+      state.currentUser = nextUser;
+      found = true;
+      break;
+    }
+  }
+  
+  // Jeśli wszyscy skończyli tę serię, przejdź do następnej osoby standardowo
+  if(!found){
+    let nextIdx = (currentUserIndex + 1) % ord.length;
+    state.currentUser = ord[nextIdx];
+  }
+  
+  saveLocal();
+  renderAll();
+  notifyTurn(state.currentUser);
+  
+  // Scroll do tego samego ćwiczenia
+  requestAnimationFrame(()=>{
+    const el = document.getElementById('excard_' + exId);
+    if(el) el.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+}
 
 function advanceTurn(focusExId){
   const ord = state.session.selected;
@@ -805,6 +926,7 @@ function advanceTurn(focusExId){
   state.currentUser = ord[idx];
   saveLocal();
   renderAll();
+  notifyTurn(state.currentUser);
   if(focusExId){
     requestAnimationFrame(()=>{
       const el = document.getElementById('excard_' + focusExId);
@@ -836,6 +958,26 @@ function onConfigChanged(){
   queueConfigSave();
 }
 
+// ===== POSTĘP UŻYTKOWNIKÓW W ĆWICZENIU =====
+function getUserProgressBadges(exId){
+  if(!state.session.active || state.session.selected.length < 2) return '';
+  
+  let html = '<div class="user-progress-row">';
+  state.session.selected.forEach(u=>{
+    const rec = state.data[u][state.currentDay][exId];
+    if(!rec) return;
+    const total = rec.sets.length;
+    const done = rec.sets.filter(s=>s.done).length;
+    let cls = 'user-prog-badge';
+    if(done === total && total > 0) cls += ' completed';
+    else if(done > 0) cls += ' partial';
+    html += `<div class="${cls}">${u}: ${done}/${total}</div>`;
+  });
+  html += '</div>';
+  return html;
+}
+
+// ===== RENDEROWANIE ĆWICZEŃ =====
 function renderExercises(){
   const day = DAYS[state.currentDay];
   document.getElementById('dayTitle').textContent = day.label;
@@ -870,9 +1012,10 @@ function renderExercises(){
         ${ex.note ? `<div class="ex-note">${ex.note}</div>` : ''}
         ${ex.tip ? `<div class="tip-box"><b>💡 Pamiętaj:</b> ${ex.tip}</div>` : ''}
         ${ex.repMax !== null ? (ex.prog === 'linear'
-          ? `<div class="prog-tag linear">📈 Progresja liniowa — dokładaj ${ex.inc>0?ex.inc+'kg':'ciężar'} co trening, trzymaj dolny zakres powt.</div>`
-          : `<div class="prog-tag wave">🌊 Progresja falowa — najpierw dobij górę zakresu powt., dopiero potem dołóż ciężar.</div>`
+          ? `<div class="prog-tag linear">📈 Progresja liniowa — dokładaj ${ex.inc>0?ex.inc+'kg':'ciężar'} co trening</div>`
+          : `<div class="prog-tag wave">🌊 Progresja falowa — najpierw powtórzenia, potem ciężar</div>`
         ) : ''}
+        ${getUserProgressBadges(ex.id)}
       </div>`;
     card.appendChild(head);
 
@@ -916,7 +1059,7 @@ function renderExercises(){
     if(ex.isCustom){
       const delBtn = head.querySelector('.del-ex-btn');
       delBtn.onclick = ()=>{
-        if(!confirm('Usunąć „'+ex.name+'” z listy ćwiczeń dla wszystkich?')) return;
+        if(!confirm('Usunąć „'+ex.name+'" z listy ćwiczeń dla wszystkich?')) return;
         config.customExercises[state.currentDay] = (config.customExercises[state.currentDay]||[]).filter(ce=>ce.id!==ex.id);
         onConfigChanged(); renderExercises();
       };
@@ -928,7 +1071,7 @@ function renderExercises(){
     if(ex.repMax === null){
       targetBox.innerHTML = `<span class="tag">Cel</span><span class="val">Pobij rekord: <b>${rec.bestRecord ? rec.bestRecord : '—'}</b></span>`;
     } else if(rec.suggestedWeight === null){
-      targetBox.innerHTML = `<span class="tag">Cel</span><span class="val">Ustal ciężar startowy w polu "kg" niżej — dziś budujemy punkt odniesienia.</span>`;
+      targetBox.innerHTML = `<span class="tag">Cel</span><span class="val">Ustal ciężar startowy — dziś budujemy bazę</span>`;
     } else {
       targetBox.innerHTML = `<span class="tag">Cel</span><span class="val"><b>${rec.suggestedWeight}kg</b> × ${rec.suggestedRepMin}–${rec.suggestedRepMax} na każdej serii</span>`;
     }
@@ -974,7 +1117,6 @@ function renderExercises(){
 
       wInput.oninput = ()=>{ s.weight = wInput.value; saveLocal(); queueCloudSave(state.currentUser); };
       wInput.onchange = ()=>{
-        // propagacja ciężaru w dół do kolejnych, jeszcze nie zmienionych ręcznie serii
         for(let j=si+1;j<rec.sets.length;j++){ rec.sets[j].weight = wInput.value; }
         onDataChanged(); renderExercises();
       };
@@ -996,11 +1138,9 @@ function renderExercises(){
         s.done = chk.checked;
         tr.classList.toggle('done', s.done);
         onDataChanged();
-        if(s.done && wasOff){
-          startRestTimer(ex);
-        }
+        
         if(s.done && wasOff && state.session.active){
-          advanceTurn(ex.id);
+          advanceTurnSmart(ex.id, si);
         } else {
           renderExercises();
         }
@@ -1019,6 +1159,37 @@ function renderExercises(){
     });
     table.appendChild(tbody);
     card.appendChild(table);
+
+    // szybkie akcje - kopiuj ciężar/serie w dół
+    const quickActions = document.createElement('div');
+    quickActions.className = 'quick-actions';
+    quickActions.innerHTML = `
+      <button type="button" class="copy-weight">↓ Kopiuj kg</button>
+      <button type="button" class="copy-reps">↓ Kopiuj powt.</button>
+      <button type="button" class="fill-target">⚡ Wypełnij cel</button>
+    `;
+    quickActions.querySelector('.copy-weight').onclick = ()=>{
+      if(rec.sets.length < 2) return;
+      const firstWeight = rec.sets[0].weight;
+      rec.sets.forEach(s=> s.weight = firstWeight);
+      onDataChanged(); renderExercises();
+    };
+    quickActions.querySelector('.copy-reps').onclick = ()=>{
+      if(rec.sets.length < 2) return;
+      const firstReps = rec.sets[0].reps;
+      rec.sets.forEach(s=> s.reps = firstReps);
+      onDataChanged(); renderExercises();
+    };
+    quickActions.querySelector('.fill-target').onclick = ()=>{
+      const targetW = rec.suggestedWeight || '';
+      const targetR = rec.suggestedRepMin || '';
+      rec.sets.forEach(s=> {
+        if(s.weight === '') s.weight = String(targetW);
+        if(s.reps === '') s.reps = String(targetR);
+      });
+      onDataChanged(); renderExercises();
+    };
+    card.appendChild(quickActions);
 
     const setActions = document.createElement('div');
     setActions.className = 'set-actions';
@@ -1039,7 +1210,7 @@ function renderExercises(){
     lastDiv.className = 'last-time';
     lastDiv.innerHTML = lastEntry
       ? `Ostatnio (${formatDate(lastEntry.date)}): <b>${lastEntry.summary}</b>`
-      : `Ostatnio: brak zapisanych danych — to pierwszy raz na tym ćwiczeniu.`;
+      : `Ostatnio: brak danych — pierwszy raz na tym ćwiczeniu.`;
     card.appendChild(lastDiv);
 
     if(ex.superset){
@@ -1082,7 +1253,7 @@ function renderExercises(){
       <label>Krok kg</label>
       <input type="number" id="newExInc" value="1.25" step="0.25" min="0">
       <label>Typ progresji</label>
-      <select id="newExProg" style="background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk);border-radius:8px;padding:9px 10px;font-family:'Inter',sans-serif;font-size:14px;">
+      <select id="newExProg">
         <option value="linear">📈 Liniowa — dokładaj ciężar co trening (główne wielostawowe)</option>
         <option value="wave" selected>🌊 Falowa — najpierw powtórzenia, potem ciężar (izolacje/maszyny)</option>
       </select>
@@ -1131,10 +1302,48 @@ function renderAll(){
   subscribeUser(state.currentUser);
 }
 
+// ===== ZAKOŃCZENIE TRENINGU + OSIĄGNIĘCIA =====
+function checkAchievements(archived){
+  const totalWorkouts = USERS.reduce((sum, u)=>{
+    return sum + Object.keys(DAYS).reduce((dsum, d)=>{
+      return dsum + Object.keys(state.data[u][d]).reduce((esum, exId)=>{
+        return esum + (state.data[u][d][exId].history.length || 0);
+      }, 0);
+    }, 0);
+  }, 0);
+  
+  if(totalWorkouts === 10){
+    showAchievement('🎉', 'Pierwsze 10 treningów!', 'Gratulacje! Żelazna Trójka nabiera rozpędu');
+  } else if(totalWorkouts === 50){
+    showAchievement('💪', '50 treningów!', 'Konstancja to klucz do sukcesu');
+  } else if(totalWorkouts === 100){
+    showAchievement('🏆', '100 treningów!', 'Jesteście absolutnie niesamowici!');
+  }
+  
+  if(archived >= 5){
+    showAchievement('🔥', 'Kompletny trening!', `${archived} ćwiczeń wykonanych!`);
+  }
+}
+
+function showAchievement(icon, title, desc){
+  const popup = document.getElementById('achievementPopup');
+  popup.querySelector('.icon').textContent = icon;
+  document.getElementById('achTitle').textContent = title;
+  document.getElementById('achDesc').textContent = desc;
+  popup.classList.add('show');
+  if('vibrate' in navigator) navigator.vibrate([200, 100, 200, 100, 200]);
+  speak(title);
+}
+
+document.getElementById('achClose').onclick = ()=>{
+  document.getElementById('achievementPopup').classList.remove('show');
+};
+
 document.getElementById('finishBtn').onclick = ()=>{
   const exercises = getExercisesForDay(state.currentDay);
   const today = new Date().toISOString();
   let archived = 0;
+  
   exercises.forEach(ex=>{
     const rec = state.data[state.currentUser][state.currentDay][ex.id];
     const summary = summarizeSets(rec.sets);
@@ -1142,18 +1351,24 @@ document.getElementById('finishBtn').onclick = ()=>{
       computeProgression(rec, ex);
       rec.history.push({date:today, summary});
       if(rec.history.length > 10) rec.history.shift();
-      rec.sets = blankSets(ex.sets); // czyścimy tylko to, co faktycznie zapisaliśmy do historii
+      rec.sets = blankSets(ex.sets);
       archived++;
     }
-    // ćwiczenia bez uzupełnionych danych zostają nietknięte — nic się nie resetuje
   });
+  
   onDataChanged();
   renderExercises();
-  showToast(archived ? 'Trening zapisany i zsynchronizowany! 💪 Cele na następny raz są już przeliczone.' : 'Brak danych do zapisania — uzupełnijcie przynajmniej powtórzenia.');
+  
+  if(archived){
+    showToast(`Trening zapisany! 💪 ${archived} ćwiczeń zarchiwizowanych.`);
+    checkAchievements(archived);
+  } else {
+    showToast('Brak danych do zapisania — uzupełnij przynajmniej powtórzenia.');
+  }
 };
 
 document.getElementById('clearBtn').onclick = ()=>{
-  if(!confirm('Wyczyścić dzisiejsze zaznaczenia i wpisy dla ' + state.currentUser + ' (' + DAYS[state.currentDay].label + ')? Historia i cele zostaną zachowane.')) return;
+  if(!confirm('Wyczyścić dzisiejsze zaznaczenia i wpisy dla ' + state.currentUser + ' (' + DAYS[state.currentDay].label + ')? Historia zostanie zachowana.')) return;
   const exercises = getExercisesForDay(state.currentDay);
   exercises.forEach(ex=>{
     const rec = state.data[state.currentUser][state.currentDay][ex.id];
@@ -1171,54 +1386,7 @@ function showToast(msg){
   showToast._tm = setTimeout(()=>t.classList.remove('show'), 2600);
 }
 
-// ===== Timer odpoczynku między seriami =====
-let restInterval = null;
-let restRemaining = 0;
-
-function fmtTime(sec){
-  const m = Math.floor(sec/60);
-  const s = sec % 60;
-  return m + ':' + String(s).padStart(2,'0');
-}
-
-function startRestTimer(ex){
-  const restSec = ex.prog === 'linear' ? 150 : 75;
-  clearInterval(restInterval);
-  restRemaining = restSec;
-  const widget = document.getElementById('restTimer');
-  widget.classList.remove('done');
-  document.getElementById('rtName').textContent = ex.name;
-  document.getElementById('rtTime').textContent = fmtTime(restRemaining);
-  widget.classList.add('show');
-  restInterval = setInterval(()=>{
-    restRemaining--;
-    if(restRemaining <= 0){
-      document.getElementById('rtTime').textContent = 'Gotowe!';
-      widget.classList.add('done');
-      clearInterval(restInterval);
-      if('vibrate' in navigator) navigator.vibrate([300,120,300,120,300]);
-      setTimeout(()=>{ widget.classList.remove('show'); }, 3000);
-    } else {
-      document.getElementById('rtTime').textContent = fmtTime(restRemaining);
-    }
-  }, 1000);
-}
-
-function adjustRestTimer(delta){
-  if(!document.getElementById('restTimer').classList.contains('show')) return;
-  restRemaining = Math.max(0, restRemaining + delta);
-  document.getElementById('rtTime').textContent = fmtTime(restRemaining);
-  document.getElementById('restTimer').classList.remove('done');
-}
-
-document.getElementById('rtMinus15').onclick = ()=> adjustRestTimer(-15);
-document.getElementById('rtPlus15').onclick = ()=> adjustRestTimer(15);
-document.getElementById('rtClose').onclick = ()=>{
-  clearInterval(restInterval);
-  document.getElementById('restTimer').classList.remove('show');
-};
-
-// ===== Blokada usypiania ekranu (Wake Lock) =====
+// ===== WAKE LOCK (Blokada usypiania ekranu) =====
 let wakeLock = null;
 let wakeLockDesired = false;
 
@@ -1229,18 +1397,17 @@ async function toggleWakeLock(){
     if(wakeLock){ try{ await wakeLock.release(); }catch(e){} }
     wakeLock = null;
     btn.classList.remove('active');
-    btn.textContent = '🔆';
     showToast('Ekran może się teraz usypiać.');
   } else {
     try{
       wakeLock = await navigator.wakeLock.request('screen');
       wakeLockDesired = true;
       btn.classList.add('active');
-      btn.textContent = '💡';
       showToast('Ekran nie zgaśnie podczas treningu.');
       wakeLock.addEventListener('release', ()=>{ wakeLock = null; });
     }catch(e){
       console.error('Wake Lock błąd', e);
+      showToast('Blokada ekranu nie jest dostępna w tej przeglądarce.');
     }
   }
 }
@@ -1259,12 +1426,34 @@ if('wakeLock' in navigator){
   });
 }
 
+// ===== PRZYCISK DŹWIĘKU =====
+document.getElementById('soundBtn').onclick = ()=>{
+  soundEnabled = !soundEnabled;
+  localStorage.setItem('soundEnabled', soundEnabled);
+  const btn = document.getElementById('soundBtn');
+  btn.classList.toggle('active', soundEnabled);
+  btn.textContent = soundEnabled ? '🔊' : '🔇';
+  showToast(soundEnabled ? 'Powiadomienia głosowe włączone' : 'Powiadomienia głosowe wyłączone');
+};
+
+// inicjalizacja stanu przycisku dźwięku
+document.getElementById('soundBtn').classList.toggle('active', soundEnabled);
+document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+
 document.getElementById('forceRefreshBtn').onclick = ()=>{ forceRefresh(); };
 
+// ===== INICJALIZACJA =====
 loadLocal();
 renderAll();
 subscribeConfig();
 setSyncStatus('', 'łączenie…');
+
+// Auto-start session timer jeśli sesja jest już aktywna
+if(state.session.active && state.session.startTime){
+  startSessionTimer();
+}
+
+console.log('🔥 ŻELAZNA TRÓJKA v2 — gotowa do działania!');
 </script>
 </body>
 </html>
