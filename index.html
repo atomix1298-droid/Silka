@@ -243,6 +243,19 @@ h1 span{color:var(--red);}
 
 .last-time{margin-top:12px;font-family:'Barlow Condensed',sans-serif;font-size:13.5px;color:var(--chalk-dim);background:var(--iron-900);border:1px dashed var(--iron-600);border-radius:8px;padding:8px 10px;}
 .last-time b{color:var(--chalk);}
+.lt-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.pr-badge{color:var(--brass);font-weight:700;}
+.copy-last-btn{
+  flex-shrink:0;background:var(--iron-700);border:1px solid var(--iron-600);color:var(--chalk-dim);border-radius:7px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;padding:6px 10px;cursor:pointer;touch-action:manipulation;
+}
+.history-toggle{
+  margin-top:7px;background:none;border:none;color:var(--brass);font-family:'Barlow Condensed',sans-serif;font-size:12px;
+  font-weight:700;padding:0;cursor:pointer;text-decoration:underline;touch-action:manipulation;
+}
+.history-list{margin-top:6px;display:flex;flex-direction:column;gap:3px;}
+.history-item{font-size:12.5px;color:var(--chalk-dim);}
+.history-item b{color:var(--chalk);}
 
 .add-ex-card{
   border:1px dashed var(--iron-600);border-radius:var(--radius);padding:14px;background:transparent;
@@ -278,6 +291,13 @@ h1 span{color:var(--red);}
   border-radius:12px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;cursor:pointer;
 }
 
+.backup-bar{
+  display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px 20px;
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--iron-500);
+}
+.backup-bar button{background:none;border:none;color:var(--chalk-dim);font-family:inherit;font-size:12px;cursor:pointer;padding:4px;touch-action:manipulation;}
+.backup-bar span{color:var(--iron-600);}
+
 .toast{
   position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--iron-700);
   border:1px solid var(--green);color:var(--chalk);padding:12px 18px;border-radius:10px;font-family:'Barlow Condensed',sans-serif;
@@ -285,25 +305,6 @@ h1 span{color:var(--red);}
   max-width:88vw;text-align:center;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-
-.rest-timer{
-  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(140%);
-  background:var(--iron-800);border:1.5px solid var(--brass);border-radius:16px;padding:12px 16px;
-  display:flex;align-items:center;gap:12px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,0.5);
-  transition:transform .3s ease;min-width:290px;max-width:92vw;
-}
-.rest-timer.show{transform:translateX(-50%) translateY(0);}
-.rest-timer .rt-time{font-family:'Archivo Black',sans-serif;font-size:26px;color:var(--brass);min-width:64px;text-align:center;}
-.rest-timer.done .rt-time{color:var(--green);}
-.rest-timer .rt-info{flex:1;min-width:0;}
-.rest-timer .rt-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--chalk-dim);text-transform:uppercase;letter-spacing:0.4px;}
-.rest-timer .rt-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.rest-timer .rt-btns{display:flex;gap:5px;}
-.rest-timer .rt-btns button{
-  background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk-dim);border-radius:8px;
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;padding:7px 8px;cursor:pointer;touch-action:manipulation;
-}
-.rest-timer .rt-btns button.rt-close{color:var(--red);}
 
 .wake-btn{
   background:var(--iron-800);border:1px solid var(--iron-600);color:var(--chalk-dim);border-radius:20px;
@@ -322,7 +323,6 @@ h1 span{color:var(--red);}
     <div style="display:flex;align-items:center;">
       <div class="sync-status" id="syncStatus"><div class="sync-dot"></div><span id="syncLabel">łączenie…</span></div>
       <button id="forceRefreshBtn" title="Wymuś pobranie z chmury" style="background:var(--iron-800);border:1px solid var(--iron-600);color:var(--chalk-dim);border-radius:20px;padding:5px 10px;font-family:'Barlow Condensed',sans-serif;font-size:11px;cursor:pointer;margin-left:6px;">🔄</button>
-      <button id="soundBtn" class="wake-btn active" title="Wibracja po odpoczynku">🔔</button>
       <button id="wakeLockBtn" class="wake-btn" title="Nie usypiaj ekranu podczas treningu">🔆</button>
     </div>
   </div>
@@ -371,20 +371,14 @@ h1 span{color:var(--red);}
   <button class="btn-main" id="finishBtn">Zakończ trening ✓</button>
 </div>
 
-<div class="toast" id="toast"></div>
-
-<div class="rest-timer" id="restTimer">
-  <div class="rt-time" id="rtTime">1:30</div>
-  <div class="rt-info">
-    <div class="rt-label">Odpoczynek</div>
-    <div class="rt-name" id="rtName">—</div>
-  </div>
-  <div class="rt-btns">
-    <button id="rtMinus15">−15</button>
-    <button id="rtPlus15">+15</button>
-    <button class="rt-close" id="rtClose">✕</button>
-  </div>
+<div class="backup-bar">
+  <button type="button" id="exportBtn">⬇️ Eksportuj kopię</button>
+  <span>·</span>
+  <button type="button" id="importBtn">⬆️ Wczytaj kopię</button>
+  <input type="file" id="importFile" accept="application/json" style="display:none;">
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -537,6 +531,7 @@ function ensureStructure(){
             suggestedRepMin: ex.repMin,
             suggestedRepMax: ex.repMax,
             bestRecord: 0,
+            bestEver: 0,
             stallCount: 0,
             lastActualWeight: null,
             history: []
@@ -548,6 +543,7 @@ function ensureStructure(){
         if(rec.suggestedRepMax === undefined) rec.suggestedRepMax = ex.repMax;
         if(!rec.history) rec.history = [];
         if(rec.bestRecord === undefined) rec.bestRecord = 0;
+        if(rec.bestEver === undefined) rec.bestEver = 0;
       });
     });
   });
@@ -1057,9 +1053,6 @@ function renderExercises(){
         s.done = chk.checked;
         tr.classList.toggle('done', s.done);
         onDataChanged();
-        if(s.done && wasOff && !state.session.active){
-          startRestTimer(ex);
-        }
         if(s.done && wasOff && state.session.active){
           advanceTurn(ex.id, si);
         } else {
@@ -1098,9 +1091,37 @@ function renderExercises(){
     const lastEntry = rec.history[rec.history.length-1];
     const lastDiv = document.createElement('div');
     lastDiv.className = 'last-time';
-    lastDiv.innerHTML = lastEntry
-      ? `Ostatnio (${formatDate(lastEntry.date)}): <b>${lastEntry.summary}</b>`
-      : `Ostatnio: brak zapisanych danych — to pierwszy raz na tym ćwiczeniu.`;
+    if(lastEntry){
+      lastDiv.innerHTML = `
+        <div class="lt-row">
+          <span>Ostatnio (${formatDate(lastEntry.date)}): <b>${lastEntry.summary}</b>${lastEntry.isPR ? ' <span class="pr-badge">🏆 PR</span>' : ''}</span>
+          <button type="button" class="copy-last-btn">↺ Kopiuj</button>
+        </div>
+        ${rec.history.length > 1 ? `<button type="button" class="history-toggle">📊 Zobacz historię (${rec.history.length})</button><div class="history-list" style="display:none;"></div>` : ''}
+      `;
+      lastDiv.querySelector('.copy-last-btn').onclick = ()=>{
+        const raw = lastEntry.rawSets || [];
+        rec.sets = rec.sets.map((s,i)=> raw[i] ? { done:false, weight: raw[i].weight, reps: raw[i].reps } : s);
+        onDataChanged(); renderExercises();
+        showToast('Skopiowano poprzednie wartości — możesz je teraz podbić.');
+      };
+      const histToggle = lastDiv.querySelector('.history-toggle');
+      if(histToggle){
+        histToggle.onclick = ()=>{
+          const list = lastDiv.querySelector('.history-list');
+          const open = list.style.display !== 'none';
+          list.style.display = open ? 'none' : 'block';
+          histToggle.textContent = open ? `📊 Zobacz historię (${rec.history.length})` : '📊 Ukryj historię';
+          if(!open){
+            list.innerHTML = rec.history.slice().reverse().map(h=>
+              `<div class="history-item">${formatDate(h.date)}: <b>${h.summary}</b>${h.isPR ? ' 🏆' : ''}</div>`
+            ).join('');
+          }
+        };
+      }
+    } else {
+      lastDiv.textContent = 'Ostatnio: brak zapisanych danych — to pierwszy raz na tym ćwiczeniu.';
+    }
     card.appendChild(lastDiv);
 
     if(ex.superset){
@@ -1196,12 +1217,20 @@ document.getElementById('finishBtn').onclick = ()=>{
   const exercises = getExercisesForDay(state.currentDay);
   const today = new Date().toISOString();
   let archived = 0;
+  const prNames = [];
   exercises.forEach(ex=>{
     const rec = state.data[state.currentUser][state.currentDay][ex.id];
     const summary = summarizeSets(rec.sets);
     if(summary){
+      const filled = rec.sets.filter(s=> s.reps !== '' && s.reps !== null);
+      const topWeight = Math.max(...filled.map(s=> Number(s.weight)||0));
+      const isPR = ex.repMax !== null && topWeight > (rec.bestEver || 0);
+      if(isPR){ rec.bestEver = topWeight; prNames.push(ex.name.split('(')[0].trim() + ' — ' + topWeight + 'kg'); }
       computeProgression(rec, ex);
-      rec.history.push({date:today, summary});
+      rec.history.push({
+        date: today, summary, isPR,
+        rawSets: filled.map(s=>({ weight:s.weight, reps:s.reps }))
+      });
       if(rec.history.length > 10) rec.history.shift();
       rec.sets = blankSets(ex.sets); // czyścimy tylko to, co faktycznie zapisaliśmy do historii
       archived++;
@@ -1210,7 +1239,9 @@ document.getElementById('finishBtn').onclick = ()=>{
   });
   onDataChanged();
   renderExercises();
-  showToast(archived ? 'Trening zapisany i zsynchronizowany! 💪 Cele na następny raz są już przeliczone.' : 'Brak danych do zapisania — uzupełnijcie przynajmniej powtórzenia.');
+  let msg = archived ? 'Trening zapisany i zsynchronizowany! 💪 Cele na następny raz są już przeliczone.' : 'Brak danych do zapisania — uzupełnijcie przynajmniej powtórzenia.';
+  if(prNames.length){ msg = '🏆 Nowy rekord! ' + prNames.join(', ') + ' — ' + msg; }
+  showToast(msg);
 };
 
 document.getElementById('clearBtn').onclick = ()=>{
@@ -1231,53 +1262,6 @@ function showToast(msg){
   clearTimeout(showToast._tm);
   showToast._tm = setTimeout(()=>t.classList.remove('show'), 2600);
 }
-
-// ===== Timer odpoczynku między seriami =====
-let restInterval = null;
-let restRemaining = 0;
-
-function fmtTime(sec){
-  const m = Math.floor(sec/60);
-  const s = sec % 60;
-  return m + ':' + String(s).padStart(2,'0');
-}
-
-function startRestTimer(ex){
-  const restSec = ex.prog === 'linear' ? 150 : 75;
-  clearInterval(restInterval);
-  restRemaining = restSec;
-  const widget = document.getElementById('restTimer');
-  widget.classList.remove('done');
-  document.getElementById('rtName').textContent = ex.name;
-  document.getElementById('rtTime').textContent = fmtTime(restRemaining);
-  widget.classList.add('show');
-  restInterval = setInterval(()=>{
-    restRemaining--;
-    if(restRemaining <= 0){
-      document.getElementById('rtTime').textContent = 'Gotowe!';
-      widget.classList.add('done');
-      clearInterval(restInterval);
-      if(soundOn && 'vibrate' in navigator) navigator.vibrate([300,120,300,120,300]);
-      setTimeout(()=>{ widget.classList.remove('show'); }, 3000);
-    } else {
-      document.getElementById('rtTime').textContent = fmtTime(restRemaining);
-    }
-  }, 1000);
-}
-
-function adjustRestTimer(delta){
-  if(!document.getElementById('restTimer').classList.contains('show')) return;
-  restRemaining = Math.max(0, restRemaining + delta);
-  document.getElementById('rtTime').textContent = fmtTime(restRemaining);
-  document.getElementById('restTimer').classList.remove('done');
-}
-
-document.getElementById('rtMinus15').onclick = ()=> adjustRestTimer(-15);
-document.getElementById('rtPlus15').onclick = ()=> adjustRestTimer(15);
-document.getElementById('rtClose').onclick = ()=>{
-  clearInterval(restInterval);
-  document.getElementById('restTimer').classList.remove('show');
-};
 
 // ===== Blokada usypiania ekranu (Wake Lock) =====
 let wakeLock = null;
@@ -1325,23 +1309,55 @@ if(wakeLockSupported){
   });
 }
 
-// ===== Wyciszenie dźwięku/wibracji timera =====
-let soundOn = localStorage.getItem('zelazna_trojka_sound') !== 'off';
-function updateSoundBtn(){
-  const btn = document.getElementById('soundBtn');
-  btn.textContent = soundOn ? '🔔' : '🔕';
-  btn.classList.toggle('active', soundOn);
-  btn.title = soundOn ? 'Wibracja włączona — kliknij by wyłączyć' : 'Wibracja wyłączona — kliknij by włączyć';
-}
-document.getElementById('soundBtn').onclick = ()=>{
-  soundOn = !soundOn;
-  localStorage.setItem('zelazna_trojka_sound', soundOn ? 'on' : 'off');
-  updateSoundBtn();
-  showToast(soundOn ? 'Wibracja po odpoczynku włączona.' : 'Wibracja po odpoczynku wyłączona.');
-};
-updateSoundBtn();
-
 document.getElementById('forceRefreshBtn').onclick = ()=>{ forceRefresh(); };
+
+// ===== Eksport / import kopii zapasowej =====
+document.getElementById('exportBtn').onclick = ()=>{
+  const backup = { exportedAt: new Date().toISOString(), data: state.data, config: config };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'zelazna_trojka_kopia_' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Kopia zapasowa pobrana.');
+};
+
+document.getElementById('importBtn').onclick = ()=>{
+  document.getElementById('importFile').click();
+};
+
+document.getElementById('importFile').onchange = (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = async ()=>{
+    try{
+      const backup = JSON.parse(reader.result);
+      if(!backup.data) throw new Error('Nieprawidłowy format pliku');
+      if(!confirm('To nadpisze bieżące dane wszystkich osób danymi z kopii z ' + (backup.exportedAt ? formatDate(backup.exportedAt) : 'nieznanej daty') + '. Kontynuować?')) return;
+      state.data = backup.data;
+      if(backup.config) config = backup.config;
+      if(!config.overrides) config.overrides = {};
+      if(!config.customExercises) config.customExercises = {};
+      ensureStructure();
+      saveLocal();
+      renderAll();
+      // wypchnij przywrócone dane do chmury dla każdej osoby
+      for(const u of USERS){ await pushToCloud(u); }
+      await pushConfigToCloud();
+      showToast('Kopia wczytana i zsynchronizowana z chmurą.');
+    }catch(err){
+      console.error('Błąd importu', err);
+      showToast('Nie udało się wczytać pliku — sprawdź czy to poprawna kopia zapasowa.');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+};
 
 loadLocal();
 renderAll();
