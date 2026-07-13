@@ -298,6 +298,49 @@ h1 span{color:var(--red);}
 .backup-bar button{background:none;border:none;color:var(--chalk-dim);font-family:inherit;font-size:12px;cursor:pointer;padding:4px;touch-action:manipulation;}
 .backup-bar span{color:var(--iron-600);}
 
+.tips-tab{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:55;
+  background:linear-gradient(135deg,var(--brass),#a8813f);color:var(--iron-900);border:none;
+  border-radius:10px 0 0 10px;padding:14px 8px;cursor:pointer;box-shadow:-4px 0 14px rgba(0,0,0,0.35);
+  display:flex;flex-direction:column;align-items:center;gap:6px;touch-action:manipulation;
+}
+.tips-tab span{
+  writing-mode:vertical-rl;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:1px;
+}
+
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:100;display:none;align-items:flex-end;justify-content:center;
+}
+.modal-backdrop.show{display:flex;}
+.modal-card{
+  background:var(--iron-800);border:1px solid var(--iron-600);border-radius:18px 18px 0 0;
+  width:100%;max-width:600px;max-height:85vh;display:flex;flex-direction:column;
+  box-shadow:0 -10px 30px rgba(0,0,0,0.5);
+}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--iron-600);flex-shrink:0;
+}
+.modal-title{font-family:'Archivo Black',sans-serif;font-size:17px;color:var(--brass);}
+.modal-close{
+  background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk-dim);border-radius:8px;
+  width:32px;height:32px;font-size:15px;cursor:pointer;touch-action:manipulation;
+}
+.modal-body{padding:16px 18px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;}
+.tip-section{margin-bottom:20px;}
+.tip-section:last-child{margin-bottom:0;}
+.tip-section-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;color:var(--chalk);margin-bottom:6px;}
+.tip-section p{font-size:13.5px;color:var(--chalk-dim);line-height:1.5;margin:6px 0;}
+.tip-section ul{margin:6px 0;padding-left:18px;}
+.tip-section li{font-size:13.5px;color:var(--chalk-dim);line-height:1.6;}
+.tip-section b{color:var(--chalk);}
+.tip-note{font-style:italic;font-size:12.5px !important;color:var(--iron-500) !important;}
+#teamNotesArea{
+  width:100%;min-height:90px;background:var(--iron-900);border:1px solid var(--iron-600);color:var(--chalk);
+  border-radius:8px;padding:10px;font-family:'Inter',sans-serif;font-size:16px;resize:vertical;margin-top:6px;
+}
+#teamNotesArea:focus{outline:none;border-color:var(--brass);}
+.notes-saved{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--green);margin-top:5px;height:14px;}
+
 .toast{
   position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--iron-700);
   border:1px solid var(--green);color:var(--chalk);padding:12px 18px;border-radius:10px;font-family:'Barlow Condensed',sans-serif;
@@ -379,6 +422,49 @@ h1 span{color:var(--red);}
 </div>
 
 <div class="toast" id="toast"></div>
+
+<button id="tipsTab" class="tips-tab" title="Wskazówki trenera i notatki">💡<span>WSKAZÓWKI</span></button>
+
+<div class="modal-backdrop" id="tipsModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">💡 Wskazówki trenera</div>
+      <button class="modal-close" id="tipsClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tip-section">
+        <div class="tip-section-title">💡 Jedyna sugestia</div>
+        <p>Jeśli chcesz maksymalizować siłę w bazach:</p>
+        <ul>
+          <li><b>Martwy ciąg:</b> 6–8 → 4–6 powt. (więcej ciężaru, mniej powtórzeń)</li>
+          <li><b>Wyciskanie:</b> 6–8 → 5–7 powt. (podobnie)</li>
+        </ul>
+        <p class="tip-note">Ale to tylko jeśli priorytetem jest siła czysta, a nie masa. <i>(Apka sama to zaproponuje przy danym ćwiczeniu, jeśli zauważy brak progresu przez kilka treningów.)</i></p>
+      </div>
+
+      <div class="tip-section">
+        <div class="tip-section-title">🏆 Podsumowanie</div>
+        <p>Plan ma <b>9.5/10</b> pod względem zakresów powtórzeń! ✅ Nie ma potrzeby zmieniać NIC — jest optymalny dla hipertrofii przy zachowaniu progresji siłowej.</p>
+      </div>
+
+      <div class="tip-section">
+        <div class="tip-section-title">🔄 Periodyzacja</div>
+        <p>Jedyna rzecz do rozważenia — co 4–6 tygodni, na 1–2 tygodnie zmień zakresy:</p>
+        <ul>
+          <li><b>Tydzień deload:</b> wszystko 15–20 powt., ~60% ciężaru</li>
+          <li><b>LUB tydzień siłowy:</b> wszystko 4–6 powt., ~85–90% max</li>
+        </ul>
+      </div>
+
+      <div class="tip-section">
+        <div class="tip-section-title">📝 Notatki zespołu</div>
+        <p class="tip-note">Widoczne dla całej trójki, zapisują się automatycznie.</p>
+        <textarea id="teamNotesArea" placeholder="np. od 15.08 tydzień deload, wracamy do normy 22.08..."></textarea>
+        <div class="notes-saved" id="notesSavedLabel"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -563,6 +649,7 @@ function loadLocal(){
     if(rawCfg) config = JSON.parse(rawCfg);
     if(!config.overrides) config.overrides = {};
     if(!config.customExercises) config.customExercises = {};
+    if(config.teamNotes === undefined) config.teamNotes = '';
   }catch(e){ console.error('Błąd wczytywania lokalnych danych', e); }
   ensureStructure();
 }
@@ -655,6 +742,7 @@ async function forceRefresh(){
       config = cfgSnap.data().config || { overrides:{}, customExercises:{} };
       if(!config.overrides) config.overrides = {};
       if(!config.customExercises) config.customExercises = {};
+      if(config.teamNotes === undefined) config.teamNotes = '';
       lastSyncedConfigJson = JSON.stringify(config);
       ensureStructure();
       saveLocal();
@@ -679,10 +767,15 @@ function subscribeConfig(){
     config = remote.config || { overrides:{}, customExercises:{} };
     if(!config.overrides) config.overrides = {};
     if(!config.customExercises) config.customExercises = {};
+    if(config.teamNotes === undefined) config.teamNotes = '';
     lastSyncedConfigJson = remoteJson;
     ensureStructure();
     saveLocal();
     renderExercises();
+    const notesArea = document.getElementById('teamNotesArea');
+    if(notesArea && document.activeElement !== notesArea){
+      notesArea.value = config.teamNotes || '';
+    }
   }, (err)=>console.error('Błąd nasłuchu konfiguracji', err));
 }
 
@@ -1311,6 +1404,29 @@ if(wakeLockSupported){
 
 document.getElementById('forceRefreshBtn').onclick = ()=>{ forceRefresh(); };
 
+// ===== Modal: wskazówki trenera + notatki zespołu =====
+const tipsModal = document.getElementById('tipsModal');
+const teamNotesArea = document.getElementById('teamNotesArea');
+let teamNotesSaveTimer = null;
+
+document.getElementById('tipsTab').onclick = ()=>{
+  teamNotesArea.value = config.teamNotes || '';
+  tipsModal.classList.add('show');
+};
+document.getElementById('tipsClose').onclick = ()=>{ tipsModal.classList.remove('show'); };
+tipsModal.onclick = (e)=>{ if(e.target === tipsModal) tipsModal.classList.remove('show'); };
+
+teamNotesArea.oninput = ()=>{
+  config.teamNotes = teamNotesArea.value;
+  saveLocal();
+  document.getElementById('notesSavedLabel').textContent = '';
+  clearTimeout(teamNotesSaveTimer);
+  teamNotesSaveTimer = setTimeout(()=>{
+    pushConfigToCloud();
+    document.getElementById('notesSavedLabel').textContent = 'Zapisano ✓';
+  }, 700);
+};
+
 // ===== Eksport / import kopii zapasowej =====
 document.getElementById('exportBtn').onclick = ()=>{
   const backup = { exportedAt: new Date().toISOString(), data: state.data, config: config };
@@ -1343,6 +1459,7 @@ document.getElementById('importFile').onchange = (e)=>{
       if(backup.config) config = backup.config;
       if(!config.overrides) config.overrides = {};
       if(!config.customExercises) config.customExercises = {};
+      if(config.teamNotes === undefined) config.teamNotes = '';
       ensureStructure();
       saveLocal();
       renderAll();
